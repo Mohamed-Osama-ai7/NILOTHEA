@@ -30,4 +30,4 @@ Afterwards, write half a page: cause, effect, and which test now catches it.
 
 **Rehearsal:** on 25 December 2026, 88 files were restored from a copy into another folder. All matched, and all 324 tests passed. It took 12 seconds, using the Python packages already on this computer. A new computer, or a database, has not been tried.
 
-The zip copies are on the same disk as the project. A private GitHub repository holds everything except the proposal PDFs, the saved pages, the zip copies, the 30 MB download and the meaning model. The last two can be downloaded again; **the owner should keep the others in a second place.**
+The zip copies are on the same disk as the project. A public GitHub repository holds everything except the proposal PDFs, the saved pages, the zip copies, the 30 MB download and the meaning model. The last two can be downloaded again; **the owner should keep the others in a second place.**

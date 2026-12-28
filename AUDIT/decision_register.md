@@ -11,14 +11,14 @@
 | Two authors, a checker and a keeper for the hidden test | Needs people | `RESEARCH/blind_benchmark_spec.md`, template, and a program that runs it without showing the questions |
 | Egyptologist and language reviewers | Needs people | `RESEARCH/claims_for_review.csv`: 67 claims with empty columns |
 | Lawyer | Needs a person | Questions in `ARCHITECTURE/privacy_and_governance.md` |
-| Publishing anything online | Not approved | |
+| Putting the page itself online | Not approved | |
 | Ten earlier and four new design decisions | Proposed | `ARCHITECTURE/ADRs/` |
 
 ## Closed
 
 | Question | Answer |
 |---|---|
-| May the project go to GitHub? | **Yes**, Mohamed Osama, 28 December 2026. Claude made it private; opening it to the public needs a separate yes |
+| May the project go to GitHub? | **Yes**, Mohamed Osama, 28 December 2026. It started private. He asked for it to be public the same night. This does not cover putting the page online |
 | May a language model be prepared? | **Yes, switched off**, Mohamed Osama, 28 December 2026. It needs the owner's own key |
 | May the meaning model be downloaded? | **Yes, if it helps**, Mohamed Osama, 28 December 2026. It suggests and never answers: `meaning_reader.md` |
 | May the El Messiri font be installed? | **Yes**, Mohamed Osama, 28 December 2026 |

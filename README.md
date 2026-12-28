@@ -6,7 +6,7 @@ Heritage intelligence platform. The pilot is a journey over the healing statue o
 
 The water is our drawing on a 3D scan of a 1933 plaster cast. Scan: The Egypt Centre, CC BY 4.0, adapted (`NOTICE.md`).
 
-**The whole story in Arabic: [PROJECT_REPORT.md](PROJECT_REPORT.md).** Everything runs on one computer; nothing is online or reviewed by experts yet.
+**The whole story in Arabic: [PROJECT_REPORT.md](PROJECT_REPORT.md).** Everything runs on one computer; the page is not online, and no expert has reviewed it yet.
 
 ## Run
 

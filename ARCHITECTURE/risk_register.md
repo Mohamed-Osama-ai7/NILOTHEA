@@ -18,6 +18,6 @@
 | 12 | Too much planned for one person | High | Medium | Build in the ranked order; cut the graph, then QR | Owner | Step 5 not finished by 20 January |
 | 13 | Judges see a copy of MuseWay | Medium | Medium | Lead with evidence and disagreements, not QR | Owner | First question is about MuseWay |
 | 14 | An invented partnership is implied by logos or wording | Low | High | Say "uses open material from", never "with" | Owner | A museum logo on a slide |
-| 15 | Work lost with this computer | Low | High | Private GitHub repository since 28 December. The proposal PDFs still need a second place | Owner | |
+| 15 | Work lost with this computer | Low | High | GitHub repository since 28 December. The proposal PDFs still need a second place | Owner | |
 | 16 | Visitors' data falls under Egypt's privacy law, enforceable since 1 November 2026 | Medium | High | Collect none; ask a lawyer before going online | Owner | Accounts or stored questions are proposed |
 | 17 | The project is called secure or ready for institutions too early | Medium | High | Use the wording in `privacy_and_governance.md` | Owner | "Secure" on a slide |
