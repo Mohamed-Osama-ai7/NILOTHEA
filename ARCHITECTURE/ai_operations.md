@@ -38,7 +38,7 @@ flowchart LR
 | Gate and release record | `python -m nilothea.release` | TESTED |
 | Approval by a named person | `python -m nilothea.release approve ID "NAME"` | TESTED. **No version has been approved** |
 | Trace for each question | `api/protection.py` | TESTED. Written to the program's log only |
-| Automatic run on every change | `.github/workflows/check.yml` | BLOCKED by the GitHub account's billing |
+| Automatic run on every change | `.github/workflows/check.yml` | TESTED |
 | Dashboards and alerts | | PLANNED, needs hosting |
 
 ## The release record

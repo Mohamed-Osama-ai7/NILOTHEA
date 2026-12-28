@@ -1,5 +1,7 @@
 # NILOTHEA
 
+[![check](https://github.com/Mohamed-Osama-ai7/NILOTHEA/actions/workflows/check.yml/badge.svg)](https://github.com/Mohamed-Osama-ai7/NILOTHEA/actions/workflows/check.yml)
+
 Heritage intelligence platform. The pilot is a journey over the healing statue of Djedhor the Saviour from Athribis (Benha): visitors follow the water, then ask. Six languages: Arabic, English, French, German, Italian, Spanish.
 
 ![The basin scene: water runs over the scan into the base](docs/journey.jpg)
@@ -65,6 +67,6 @@ API docs: http://127.0.0.1:8010/docs. Ask with `POST /v1/ask` and `{"question": 
 
 All text in all six languages is an unreviewed draft.
 
-**Checks:** `.github/workflows/check.yml` runs every test on GitHub. It is written but has not run yet, because the account's billing needs attention there.
+**Checks:** `.github/workflows/check.yml` runs every test on a clean Linux computer at GitHub after each push.
 
 **Rights:** `NOTICE.md`. The project's own code and texts have no licence yet.

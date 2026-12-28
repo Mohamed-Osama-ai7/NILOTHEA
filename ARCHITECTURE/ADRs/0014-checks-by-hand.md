@@ -1,6 +1,6 @@
 # 14. Checks are run by hand until version control exists
 
-**Status:** still in force, 28 December 2026. The project is on GitHub, and `.github/workflows/check.yml` is ready to run the tests, `ruff`, `pip-audit` and `npm audit`, but GitHub does not start it until the account's billing is settled
+**Status:** ended 28 December 2026. `.github/workflows/check.yml` runs the tests, `ruff`, `pip-audit` and `npm audit` after each push
 
 **Context.** Automatic checks need a repository, which is not approved.
 
