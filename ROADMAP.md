@@ -5,7 +5,7 @@ Order from proposal v5.0, section 16. State on 28 December 2026. Dates of the ha
 | Phase | State | Next step | Needs |
 |---|---|---|---|
 | 0. Team and registration | **Urgent, closes 31 December** | Submit the form | Owner and a second member |
-| 1. Protect the work | **Done:** private GitHub repository with automatic checks | Keep the proposal PDFs in a second place too | Owner |
+| 1. Protect the work | **Done:** private GitHub repository | Settle the account's billing so that the automatic checks run; keep the proposal PDFs in a second place too | Owner |
 | 2. Honest evaluation | Ledger complete; hidden test ready to receive questions | Write and run the 60 questions | Two authors, a checker, a keeper |
 | 3. Experts, rights, users | Review sheet ready; 3D licence settled | Reviews, 5 to 8 interviews | People |
 | 4. Journey and evidence page | **Works locally, six languages** | Try it with 5 visitors; have each language read by a speaker | People |

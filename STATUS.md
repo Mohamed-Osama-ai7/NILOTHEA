@@ -26,7 +26,8 @@ The one place for the current state. The journey over the real 3D scan, its engi
 | Preparing the model | TESTED on the real file | 30.4 MB became 5.6 MB with all 736,916 faces; 1.5 MB and 220,000 faces for phones |
 | Meaning model that suggests our questions | TESTED on our own questions | 28 of 36 in French, Italian and Spanish at the first run. `AUDIT/meaning_reader.md` |
 | Language model for an opening text | EXPERIMENTAL, off | Its checks are tested. **Never run with a real model**. `ARCHITECTURE/ADRs/0019-language-model-off.md` |
-| Version control, a private copy on GitHub, checks on every push | IMPLEMENTED | `.github/workflows/check.yml`. The proposal PDFs, saved pages and zip copies stay on the owner's computer |
+| Version control and a private copy on GitHub | TESTED | Downloaded again and tested on 28 December. The proposal PDFs, saved pages and zip copies stay on the owner's computer |
+| Automatic checks on GitHub | BLOCKED | `.github/workflows/check.yml` is written and has never run: GitHub reports a payment problem or spending limit on the account |
 | Sign-in, HTTPS, hosting, alerts | PLANNED | |
 | Heritage Layers, HeritageChange, FragmentLink, TourismTruth, UncertaintyTwin | PLANNED | `RESEARCH/gap_analysis_35_ideas.md` |
 | Hidden test of 60 questions | BLOCKED | Two authors, a checker and a keeper |

@@ -1,8 +1,9 @@
 name: check
 
+# Started by hand for now: GitHub does not run checks until the account's billing is settled.
+# Then put `push:` and `pull_request:` back under `on:`.
 on:
-  push:
-  pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read

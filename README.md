@@ -65,6 +65,6 @@ API docs: http://127.0.0.1:8010/docs. Ask with `POST /v1/ask` and `{"question": 
 
 All text in all six languages is an unreviewed draft.
 
-**Checks:** `.github/workflows/check.yml` runs every test on each push.
+**Checks:** `.github/workflows/check.yml` runs every test on GitHub. It is written but has not run yet, because the account's billing needs attention there.
 
 **Rights:** `NOTICE.md`. The project's own code and texts have no licence yet.
