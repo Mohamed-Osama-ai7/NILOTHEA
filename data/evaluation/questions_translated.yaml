@@ -1,0 +1,40 @@
+# French, Italian and Spanish questions in a visitor's own words. Written by Claude on 28 December 2026,
+# after the ready-made questions and before the first run on them. Same author as the system: not an independent test.
+# expect: the property our suggestions should offer; "none" = no source we read answers it.
+questions:
+  - {lang: fr, q: "C'est quoi cette sculpture noire ?", expect: [description]}
+  - {lang: fr, q: "Elle date de quelle époque ?", expect: [date_made, ruler]}
+  - {lang: fr, q: "Dans quelle matière a-t-elle été taillée ?", expect: [material]}
+  - {lang: fr, q: "Pourquoi versait-on de l'eau dessus ?", expect: [healing_use, purpose]}
+  - {lang: fr, q: "Où peut-on la voir maintenant ?", expect: [keeper]}
+  - {lang: fr, q: "Est-ce que Djedhor avait des enfants ?", expect: [family]}
+  - {lang: fr, q: "Que raconte le texte sur le chat piqué par un scorpion ?", expect: [cat_spell]}
+  - {lang: fr, q: "Le moulage de Swansea est-il authentique ?", expect: [nature]}
+  - {lang: fr, q: "Quelqu'un sait-il qui l'a découverte ?", expect: [found_by]}
+  - {lang: fr, q: "Quelle heure est-il ?", expect: none}
+  - {lang: fr, q: "Qui était Toutânkhamon ?", expect: none}
+  - {lang: fr, q: "Où sont les toilettes ?", expect: none}
+  - {lang: it, q: "Di che materiale è?", expect: [material]}
+  - {lang: it, q: "Quanto è alta?", expect: [dimensions]}
+  - {lang: it, q: "In quale museo la posso vedere?", expect: [keeper]}
+  - {lang: it, q: "Chi è quel bimbo sui coccodrilli?", expect: [shows]}
+  - {lang: it, q: "Che lavoro faceva Djedhor?", expect: [description]}
+  - {lang: it, q: "In che anno è stata scoperta?", expect: [found_on]}
+  - {lang: it, q: "La base che sta a Chicago fa parte di questa statua?", expect: [link]}
+  - {lang: it, q: "Come si chiamavano il padre e la madre di Djedhor?", expect: [parents]}
+  - {lang: it, q: "Chi ha realizzato il calco in gesso?", expect: [made_by, commissioned_by]}
+  - {lang: it, q: "Dov'è la Stele di Rosetta?", expect: none}
+  - {lang: it, q: "Quanto costa parcheggiare?", expect: none}
+  - {lang: it, q: "Cleopatra ha visto la statua?", expect: none}
+  - {lang: es, q: "¿De qué material es?", expect: [material]}
+  - {lang: es, q: "¿Cuántos años tiene esta estatua?", expect: [date_made]}
+  - {lang: es, q: "¿En qué lugar apareció?", expect: [found_at]}
+  - {lang: es, q: "¿Por qué bebían el agua?", expect: [healing_use, purpose]}
+  - {lang: es, q: "¿Djedhor estaba casado?", expect: [family]}
+  - {lang: es, q: "¿Qué hacía con los halcones?", expect: [falcons]}
+  - {lang: es, q: "¿El modelo 3D es de la piedra original?", expect: [represents, nature]}
+  - {lang: es, q: "¿Qué faraón gobernaba entonces?", expect: [ruler]}
+  - {lang: es, q: "¿Para qué son las inscripciones?", expect: [purpose]}
+  - {lang: es, q: "¿Dónde puedo aparcar?", expect: none}
+  - {lang: es, q: "¿Quién fue Ramsés II?", expect: none}
+  - {lang: es, q: "¿Hay wifi?", expect: none}

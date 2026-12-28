@@ -1,0 +1,682 @@
+# NILOTHEA pilot: records and claims about Djedhor.
+# One claim = one source value about one record. Different values stay side by side; nothing is averaged.
+# value: short form of what the source says. norm: only for comparing values. scope: what was measured or meant.
+# All wording is machine-drafted and unreviewed until a named person checks it (review: REVIEWED).
+version: "2026-12-25.2"
+
+entities:
+  - {id: ent_je46341, type: object, nature: original, labels: {en: "Healing statue of Djedhor, Cairo JE 46341", ar: "تمثال جد حور الشافي، القاهرة JE 46341", de: "Heilstatue des Djedhor, Kairo JE 46341"}, identifiers: {cairo_je: "JE 46341", trismegistos: "TM 58328"}}
+  - {id: ent_je46341_statue, type: object, nature: original, labels: {en: "Figure of JE 46341", ar: "جسم التمثال JE 46341", de: "Figur von JE 46341"}}
+  - {id: ent_je46341_socle, type: object, nature: original, labels: {en: "Base of JE 46341, Cairo", ar: "قاعدة التمثال JE 46341، القاهرة", de: "Sockel von JE 46341, Kairo"}}
+  - {id: ent_cast_1933, type: object, nature: cast, labels: {en: "1933 plaster cast, Swansea", ar: "قالب الجبس المصنوع سنة 1933، سوانزي", de: "Gipsabguss von 1933, Swansea"}, identifiers: {egypt_centre: "W302 + W302a", wellcome: "A129212", wellcome_later: "R77/1935"}}
+  - {id: ent_cast_1933_statue, type: object, nature: cast, labels: {en: "Cast of the figure, W302a", ar: "قالب جسم التمثال، W302a", de: "Abguss der Figur, W302a"}, identifiers: {egypt_centre: "W302a"}}
+  - {id: ent_cast_1933_base, type: object, nature: cast, labels: {en: "Cast of the base, W302", ar: "قالب القاعدة، W302", de: "Abguss des Sockels, W302"}, identifiers: {egypt_centre: "W302"}}
+  - {id: ent_oim_e10589, type: object, nature: original, labels: {en: "Statue base of Djedhor, Chicago OIM E10589", ar: "قاعدة تمثال جد حور، شيكاغو OIM E10589", de: "Statuenbasis des Djedhor, Chicago OIM E10589"}, identifiers: {isac: "OIM E10589", catalogue: "OIM 10589"}}
+  - {id: ent_cairo_4_6_19_1, type: object, nature: original, labels: {en: "Headless statue with a shrine, Cairo 4/6/19/1", ar: "تمثال بلا رأس يحمل مقصورة، القاهرة 4/6/19/1", de: "Kopflose Statue mit Schrein, Kairo 4/6/19/1"}, identifiers: {cairo_temporary: "4/6/19/1"}}
+  - {id: ent_model_w302, type: digital_asset, nature: digital, labels: {en: "3D model of the Swansea cast", ar: "موديل ثلاثي الأبعاد لقالب سوانزي", de: "3D-Modell des Abgusses in Swansea"}, identifiers: {sketchfab: "6d103e81f2d34611a7416d5e23c3d4ca"}}
+  - {id: ent_djedhor, type: person, labels: {en: "Djedhor the Saviour", ar: "جد حور المنقذ", de: "Djedhor der Retter"}}
+  - {id: ent_philip, type: person, labels: {en: "Philip Arrhidaeus", ar: "فيليب أرهيدايوس", de: "Philipp Arrhidaios"}}
+  - {id: ent_athribis_benha, type: place, labels: {en: "Athribis (Tell Atrib, Benha)", ar: "أتريب (تل أتريب، بنها)", de: "Athribis (Tell Atrib, Benha)"}, identifiers: {wikidata: "Q755734", pleiades: "727078"}, coordinates: {latitude: 30.466667, longitude: 31.183333, released: true}}
+  - {id: ent_athribis_sohag, type: place, labels: {en: "Athribis (near Sohag)", ar: "أتريبس (قرب سوهاج)", de: "Athribis (bei Sohag)"}, identifiers: {wikidata: "Q755738", pleiades: "756538"}, coordinates: {latitude: 26.511375, longitude: 31.6653, released: true}}
+  - {id: ent_museum_cairo, type: institution, labels: {en: "Egyptian Museum, Cairo", ar: "المتحف المصري بالقاهرة", de: "Ägyptisches Museum Kairo"}}
+  - {id: ent_isac, type: institution, labels: {en: "Institute for the Study of Ancient Cultures, Chicago", ar: "معهد دراسة الثقافات القديمة، شيكاغو", de: "Institute for the Study of Ancient Cultures, Chicago"}}
+  - {id: ent_egypt_centre, type: institution, labels: {en: "The Egypt Centre, Swansea", ar: "مركز مصر، سوانزي", de: "The Egypt Centre, Swansea"}}
+
+claims:
+  # ---------- Cairo statue JE 46341 ----------
+  - id: clm_je_description
+    subject: ent_je46341
+    property: description
+    value: "block statue on a base with basins, covered with healing texts"
+    text:
+      en: "JE 46341 is a healing statue of Djedhor the Saviour in Cairo. He squats with his arms crossed on his knees, and magical texts cover almost the whole surface."
+      ar: "JE 46341 تمثال شافٍ لجد حور المنقذ محفوظ في القاهرة. يظهر جالسًا القرفصاء وذراعاه فوق ركبتيه، وتغطي النصوص السحرية معظم سطحه."
+      de: "JE 46341 ist eine Heilstatue Djedhors des Retters in Kairo. Er hockt mit über den Knien gekreuzten Armen, und magische Texte bedecken fast die ganze Oberfläche."
+    evidence: [{source: src_cairo_museum, locator: "Description"}, {source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+  - id: clm_je_nature
+    subject: ent_je46341
+    property: nature
+    value: "original"
+    text:
+      en: "The statue JE 46341 in Cairo is the ancient original. The one in Swansea is a plaster cast of it."
+      ar: "التمثال JE 46341 الموجود في القاهرة هو الأصل القديم. أما الموجود في سوانزي فهو قالب جبس منه."
+      de: "Die Statue JE 46341 in Kairo ist das antike Original. Das Stück in Swansea ist ein Gipsabguss davon."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know' and Para. 'The cast of the Djedhor statue'"}]
+  - id: clm_je_purpose
+    subject: ent_je46341
+    property: purpose
+    value: "protection and healing from venom"
+    text:
+      en: "The inscriptions were meant to protect and heal people from the venom of snakes and scorpions."
+      ar: "كان الغرض من النقوش حماية الناس وعلاجهم من سم الثعابين والعقارب."
+      de: "Die Inschriften sollten Menschen vor dem Gift von Schlangen und Skorpionen schützen und sie heilen."
+    evidence: [{source: src_attalus, locator: "Text A, address to priests and scribes"}, {source: src_egypt_centre_blog, locator: "Para. 'This inscription highlights'"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: clm_je_use
+    subject: ent_je46341
+    property: healing_use
+    value: "water poured over the statue, collected and drunk or applied"
+    text:
+      en: "Water was poured over the statue so that it took up the healing power of the texts. It collected in a basin in the base, and people drank it or put it on a wound."
+      ar: "كان الماء يُسكب على التمثال ليكتسب قوة النصوص الشافية، ثم يتجمع في حوض بالقاعدة، فيشربه الناس أو يضعونه على الجرح."
+      de: "Man goss Wasser über die Statue, damit es die Heilkraft der Texte aufnahm. Es sammelte sich in einem Becken im Sockel und wurde getrunken oder auf eine Wunde gegeben."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'This inscription highlights'"}, {source: src_cairo_museum, locator: "Description"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: clm_je_stela
+    subject: ent_je46341
+    property: shows
+    value: "stela of the child Horus on crocodiles"
+    text:
+      en: "The front of the statue carries a stela of the child Horus standing on crocodiles, a common image on healing objects."
+      ar: "تحمل واجهة التمثال لوحة لحورس الطفل واقفًا على التماسيح، وهي صورة شائعة على أدوات العلاج."
+      de: "Die Vorderseite trägt eine Stele mit dem Horuskind auf Krokodilen, ein verbreitetes Bild auf Heilobjekten."
+    evidence: [{source: src_cairo_museum, locator: "Title and description"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: clm_je_cat
+    subject: ent_je46341
+    property: cat_spell
+    value: "spell for a cat stung by a scorpion"
+    text:
+      en: "One spell tells of a cat, called the daughter of the sun god Re, stung by a scorpion. It places each part of her body under a god's protection, then applies the cure to a human patient."
+      ar: "تحكي إحدى التعاويذ عن قطة، توصف بأنها ابنة إله الشمس رع، لدغها عقرب. تضع التعويذة كل جزء من جسدها تحت حماية إله، ثم تنقل الشفاء إلى المريض."
+      de: "Ein Spruch erzählt von einer Katze, der Tochter des Sonnengottes Re, die ein Skorpion gestochen hat. Er stellt jeden Körperteil unter den Schutz einer Gottheit und überträgt die Heilung dann auf den kranken Menschen."
+    evidence: [{source: src_attalus, locator: "Text C, chapter to conjure for the cat"}]
+  - id: clm_je_date
+    subject: ent_je46341
+    property: date_made
+    value: "c. 323-317 BC"
+    norm: "-323/-317"
+    text:
+      en: "The statue was made in the reign of Philip Arrhidaeus, about 323–317 BC."
+      ar: "صُنع التمثال في عهد فيليب أرهيدايوس، نحو 323–317 قبل الميلاد."
+      de: "Die Statue entstand unter Philipp Arrhidaios, um 323–317 v. Chr."
+    evidence: [{source: src_cairo_museum, locator: "Period field"}, {source: src_attalus, locator: "Introduction"}]
+  - id: clm_je_date_early
+    subject: ent_je46341
+    property: date_made
+    scope: "within the reign"
+    value: "probably quite early in the reign"
+    status: INTERPRETATION
+    certainty: PROBABLE
+    text:
+      en: "It was probably made early in that reign, because the new king's name and titles were not yet familiar to the Egyptians."
+      ar: "يُرجَّح أنه صُنع في أوائل ذلك العهد، لأن اسم الملك الجديد وألقابه لم تكن مألوفة بعد للمصريين."
+      de: "Wahrscheinlich entstand sie früh in dieser Regierungszeit, weil Name und Titel des neuen Königs den Ägyptern noch nicht vertraut waren."
+    evidence: [{source: src_attalus, locator: "Introduction"}]
+  - id: clm_je_ruler
+    subject: ent_je46341
+    property: ruler
+    object: ent_philip
+    text:
+      en: "The inscription at the front names King Philip Arrhidaeus."
+      ar: "يذكر النقش الموجود في الواجهة اسم الملك فيليب أرهيدايوس."
+      de: "Die Inschrift an der Vorderseite nennt König Philipp Arrhidaios."
+    evidence: [{source: src_attalus, locator: "Introduction and Text B"}, {source: src_cairo_museum, locator: "Period field"}]
+  - id: clm_je_found_at
+    subject: ent_je46341
+    property: found_at
+    object: ent_athribis_benha
+    scope: "place"
+    text:
+      en: "The statue was found at Tell Atrib, the ancient city of Athribis, in modern Benha."
+      ar: "عُثر على التمثال في تل أتريب، مدينة أتريب القديمة، في بنها الحالية."
+      de: "Die Statue wurde am Tell Atrib gefunden, dem antiken Athribis im heutigen Benha."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_cairo_museum, locator: "Place of Discovery field"}, {source: src_jelinkova_1956, locator: "Preface"}]
+  - id: clm_je_spot_daressy
+    subject: ent_je46341
+    property: found_at
+    scope: "exact spot"
+    value: "south-east of the ancient site, near the Coptic cemetery"
+    norm: "south-east near the Coptic cemetery"
+    text:
+      en: "Daressy (1919) places the find in the south-east of the ancient site, near the Coptic cemetery."
+      ar: "يحدد دارسي (1919) مكان العثور عليه في جنوب شرق الموقع القديم، قرب مقابر الأقباط."
+      de: "Daressy (1919) nennt als Fundstelle den Südosten des antiken Geländes, nahe dem koptischen Friedhof."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}]
+  - id: clm_je_spot_newsletter
+    subject: ent_je46341
+    property: found_at
+    scope: "exact spot"
+    value: "in the Temple of Athribis"
+    norm: "temple of Athribis"
+    text:
+      en: "The Egypt Centre newsletter (2023) says it was found in the temple of Athribis."
+      ar: "تذكر نشرة مركز مصر في سوانزي (2023) أنه عُثر عليه في معبد أتريب."
+      de: "Der Newsletter des Egypt Centre (2023) nennt den Tempel von Athribis als Fundort."
+    evidence: [{source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: clm_je_found_on
+    subject: ent_je46341
+    property: found_on
+    value: "10 septembre 1918"
+    norm: "1918-09-10"
+    text:
+      en: "It was found on 10 September 1918, according to Daressy (1919)."
+      ar: "عُثر عليه يوم 10 سبتمبر 1918، بحسب دارسي (1919)."
+      de: "Sie wurde laut Daressy (1919) am 10. September 1918 gefunden."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "Preface (gives September 1918, citing Daressy)"}]
+  - id: clm_je_found_by
+    subject: ent_je46341
+    property: found_by
+    status: UNKNOWN
+    text:
+      en: "The reports we read do not name the person who found the statue."
+      ar: "التقارير التي قرأناها لا تذكر اسم من عثر على التمثال."
+      de: "Die von uns gelesenen Berichte nennen nicht, wer die Statue gefunden hat."
+    evidence: [{source: src_daressy_1919, locator: "p. 113", stance: silent}, {source: src_jelinkova_1956, locator: "Preface and p. 2", stance: silent}]
+  - id: clm_je_found_how
+    subject: ent_je46341
+    property: found_how
+    value: "during earth removal; an accidental dig"
+    text:
+      en: "It came to light by chance while earth was being removed at Tell Atrib."
+      ar: "ظهر التمثال مصادفةً أثناء أعمال رفع التراب في تل أتريب."
+      de: "Sie kam zufällig bei Erdarbeiten am Tell Atrib ans Licht."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "Preface"}]
+  - id: clm_je_material_granite
+    subject: ent_je46341
+    property: material
+    value: "granit noir (black granite)"
+    norm: "black granite"
+    text:
+      en: "Daressy (1919) and Jelínková-Reymond (1956) call the stone black granite."
+      ar: "يصف دارسي (1919) ويلينكوفا ريموند (1956) الحجر بأنه جرانيت أسود."
+      de: "Daressy (1919) und Jelínková-Reymond (1956) nennen den Stein schwarzen Granit."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "p. 2"}]
+  - id: clm_je_material_granodiorite
+    subject: ent_je46341
+    property: material
+    value: "Granodiorite"
+    norm: "granodiorite"
+    text:
+      en: "The Egyptian Museum in Cairo lists the stone as granodiorite."
+      ar: "يسجل المتحف المصري بالقاهرة نوع الحجر على أنه جرانوديوريت."
+      de: "Das Ägyptische Museum in Kairo führt den Stein als Granodiorit."
+    evidence: [{source: src_cairo_museum, locator: "Material field"}]
+  - id: clm_je_material_basalt
+    subject: ent_je46341
+    property: material
+    value: "black-basalt"
+    norm: "black basalt"
+    text:
+      en: "The Egypt Centre newsletter (2023) calls it black basalt."
+      ar: "تسميه نشرة مركز مصر في سوانزي (2023) بازلتًا أسود."
+      de: "Der Newsletter des Egypt Centre (2023) spricht von schwarzem Basalt."
+    evidence: [{source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: clm_je_fig_size_1919
+    subject: ent_je46341_statue
+    property: dimensions
+    scope: "figure"
+    value: "0 m. 65"
+    order: "height"
+    norm: "65"
+    text:
+      en: "Figure: 65 cm high, according to Daressy (1919) and Jelínková-Reymond (1956). Daressy lists a thin base under it separately, 13.5 cm high."
+      ar: "جسم التمثال: ارتفاعه 65 سم بحسب دارسي (1919) ويلينكوفا ريموند (1956). ويذكر دارسي قاعدة رقيقة تحته منفصلة ارتفاعها 13.5 سم."
+      de: "Figur: 65 cm hoch laut Daressy (1919) und Jelínková-Reymond (1956). Daressy nennt gesondert eine dünne Standplatte von 13,5 cm Höhe."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "p. 2 (65 cm only)"}]
+  - id: clm_je_fig_size_museum
+    subject: ent_je46341_statue
+    property: dimensions
+    scope: "figure"
+    value: "Statue 78x43x25 cm"
+    norm: "78x43x25"
+    text:
+      en: "Figure: 78 × 43 × 25 cm on the Egyptian Museum's page, which does not say which number is the height."
+      ar: "جسم التمثال: 78 × 43 × 25 سم في صفحة المتحف المصري، دون تحديد أي رقم هو الارتفاع."
+      de: "Figur: 78 × 43 × 25 cm auf der Seite des Ägyptischen Museums, ohne Angabe, welcher Wert die Höhe ist."
+    evidence: [{source: src_cairo_museum, locator: "Size field"}]
+  - id: clm_je_base_size_1919
+    subject: ent_je46341_socle
+    property: dimensions
+    scope: "base"
+    value: "0 m. 94; 0 m. 56; 0 m. 31"
+    order: "length, width, height"
+    norm: "94x56x31"
+    text:
+      en: "Base: 94 cm long, 56 cm wide and 31 cm high, according to Daressy (1919) and Jelínková-Reymond (1956)."
+      ar: "القاعدة: الطول 94 سم والعرض 56 سم والارتفاع 31 سم، بحسب دارسي (1919) ويلينكوفا ريموند (1956)."
+      de: "Sockel: 94 cm lang, 56 cm breit und 31 cm hoch laut Daressy (1919) und Jelínková-Reymond (1956)."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "p. 2"}]
+  - id: clm_je_base_size_museum
+    subject: ent_je46341_socle
+    property: dimensions
+    scope: "base"
+    value: "Base 93x53x38 cm"
+    norm: "93x53x38"
+    text:
+      en: "Base: 93 × 53 × 38 cm on the Egyptian Museum's page, order not stated."
+      ar: "القاعدة: 93 × 53 × 38 سم في صفحة المتحف المصري، دون تحديد ترتيب الأبعاد."
+      de: "Sockel: 93 × 53 × 38 cm auf der Seite des Ägyptischen Museums, Reihenfolge nicht angegeben."
+    evidence: [{source: src_cairo_museum, locator: "Size field"}]
+  - id: clm_je_keeper
+    subject: ent_je46341
+    property: keeper
+    object: ent_museum_cairo
+    text:
+      en: "The original statue is in the Egyptian Museum in Cairo, number JE 46341. The museum's page lists it in corridor 19 on the upper floor."
+      ar: "التمثال الأصلي موجود في المتحف المصري بالقاهرة برقم JE 46341. وتذكر صفحة المتحف أنه في الممر 19 بالدور العلوي."
+      de: "Das Original steht im Ägyptischen Museum in Kairo, Nummer JE 46341. Die Museumsseite nennt Korridor 19 im Obergeschoss."
+    evidence: [{source: src_cairo_museum, locator: "Gallery Number field"}, {source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+  - id: clm_je_commissioned
+    subject: ent_je46341
+    property: commissioned_by
+    object: ent_djedhor
+    text:
+      en: "In the inscription, Djedhor himself says that he had the statue set up."
+      ar: "يقول جد حور نفسه في النقش إنه هو من أقام هذا التمثال."
+      de: "In der Inschrift sagt Djedhor selbst, dass er die Statue errichten ließ."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know', quoted inscription"}]
+  - id: clm_je_other_statue
+    subject: ent_je46341
+    property: other_statue
+    value: "another saviour-statue in the necropolis"
+    text:
+      en: "Yes. The text on the Cairo statue also mentions another 'saviour-statue' in the necropolis. Which object that was is not settled."
+      ar: "نعم. يذكر نص تمثال القاهرة أيضًا «تمثالًا منقذًا» آخر في الجبانة، ولم يُحسم أي قطعة كان."
+      de: "Ja. Der Text der Kairoer Statue erwähnt auch eine weitere „Retter-Statue“ in der Nekropole. Welches Stück das war, ist nicht geklärt."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know', quoted inscription"}, {source: src_attalus, locator: "Text A"}]
+  - id: clm_je_figure_part
+    subject: ent_je46341_statue
+    property: component_of
+    object: ent_je46341
+    text:
+      en: "The figure is one of the two pieces of JE 46341."
+      ar: "جسم التمثال أحد قطعتي JE 46341."
+      de: "Die Figur ist eines der beiden Teile von JE 46341."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "p. 2"}]
+  - id: clm_je_socle_part
+    subject: ent_je46341_socle
+    property: component_of
+    object: ent_je46341
+    text:
+      en: "JE 46341 has its own base, a separate block with two linked basins."
+      ar: "للتمثال JE 46341 قاعدته الخاصة، وهي كتلة منفصلة بها حوضان متصلان."
+      de: "JE 46341 hat einen eigenen Sockel, einen separaten Block mit zwei verbundenen Becken."
+    evidence: [{source: src_daressy_1919, locator: "p. 113"}, {source: src_jelinkova_1956, locator: "p. 2"}]
+  - id: clm_je_represents
+    subject: ent_je46341
+    property: portrays
+    object: ent_djedhor
+    text:
+      en: "The statue shows Djedhor the Saviour."
+      ar: "يصور التمثال جد حور المنقذ."
+      de: "Die Statue zeigt Djedhor den Retter."
+    evidence: [{source: src_cairo_museum, locator: "Description"}]
+
+  # ---------- Chicago base OIM E10589 ----------
+  - id: clm_oim_description
+    subject: ent_oim_e10589
+    property: description
+    value: "statue base; the statue is missing"
+    text:
+      en: "OIM E10589 in Chicago is the base of another statue of Djedhor. The statue that stood on it is missing."
+      ar: "القطعة OIM E10589 في شيكاغو قاعدة تمثال آخر لجد حور، والتمثال الذي كان فوقها مفقود."
+      de: "OIM E10589 in Chicago ist die Basis einer anderen Statue Djedhors. Die Statue darauf fehlt."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, pp. 101-102"}, {source: src_attalus, locator: "Introduction"}]
+  - id: clm_oim_material
+    subject: ent_oim_e10589
+    property: material
+    value: "Basalt"
+    norm: "basalt"
+    text:
+      en: "The Chicago catalogue lists the base as basalt."
+      ar: "يسجل كتالوج شيكاغو مادة القاعدة على أنها بازلت."
+      de: "Der Katalog in Chicago führt die Basis als Basalt."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, p. 101"}]
+  - id: clm_oim_size
+    subject: ent_oim_e10589
+    property: dimensions
+    scope: "base"
+    value: "56.2 x 33.5 x 32 cm"
+    order: "length, width, height"
+    norm: "56.2x33.5x32"
+    text:
+      en: "The Chicago base is 56.2 cm long, 33.5 cm wide and 32 cm high."
+      ar: "طول قاعدة شيكاغو 56.2 سم وعرضها 33.5 سم وارتفاعها 32 سم."
+      de: "Die Basis in Chicago ist 56,2 cm lang, 33,5 cm breit und 32 cm hoch."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, p. 101"}]
+  - id: clm_oim_date
+    subject: ent_oim_e10589
+    property: date_made
+    value: "Philip Arrhidaeus, ca. 323-317 B.C."
+    norm: "-323/-317"
+    text:
+      en: "The Chicago base dates to the reign of Philip Arrhidaeus, about 323–317 BC."
+      ar: "ترجع قاعدة شيكاغو إلى عهد فيليب أرهيدايوس، نحو 323–317 قبل الميلاد."
+      de: "Die Basis in Chicago stammt aus der Zeit Philipp Arrhidaios’, um 323–317 v. Chr."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, p. 101"}]
+  - id: clm_oim_ruler
+    subject: ent_oim_e10589
+    property: ruler
+    object: ent_philip
+    text:
+      en: "The Chicago base dates to the reign of King Philip Arrhidaeus."
+      ar: "ترجع قاعدة شيكاغو إلى عهد الملك فيليب أرهيدايوس."
+      de: "Die Basis in Chicago stammt aus der Regierungszeit von König Philipp Arrhidaios."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, p. 101"}]
+  - id: clm_oim_older
+    subject: ent_oim_e10589
+    property: made_before
+    object: ent_je46341
+    status: INTERPRETATION
+    certainty: PROBABLE
+    text:
+      en: "The Chicago base is probably older than the Cairo statue. Only the Cairo texts give Djedhor the name 'the Saviour', which he probably received later in life."
+      ar: "يُرجَّح أن قاعدة شيكاغو أقدم من تمثال القاهرة، لأن لقب «المنقذ» يظهر في نصوص القاهرة وحدها، ويُرجَّح أنه ناله في مرحلة متأخرة من حياته."
+      de: "Die Basis in Chicago ist wahrscheinlich älter als die Kairoer Statue. Nur die Kairoer Texte nennen Djedhor „den Retter“, ein Name, den er wohl erst später erhielt."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know', reporting Sherman 1981"}, {source: src_isac_catalogue, locator: "No. 52, p. 101 (stated as fact)"}]
+  - id: clm_oim_keeper
+    subject: ent_oim_e10589
+    property: keeper
+    object: ent_isac
+    text:
+      en: "The base of another statue of Djedhor, OIM E10589, is in Chicago, in the museum of the Institute for the Study of Ancient Cultures."
+      ar: "توجد قاعدة تمثال آخر لجد حور، برقم OIM E10589، في متحف معهد دراسة الثقافات القديمة في شيكاغو."
+      de: "Die Basis einer anderen Djedhor-Statue, OIM E10589, befindet sich in Chicago im Museum des Institute for the Study of Ancient Cultures."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, p. 101"}, {source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+  - id: clm_oim_acquired
+    subject: ent_oim_e10589
+    property: acquired
+    value: "bought from a dealer in Cairo, February 1920"
+    text:
+      en: "The Chicago base was bought from a dealer in Cairo in February 1920."
+      ar: "اشتُريت قاعدة شيكاغو من تاجر في القاهرة في فبراير 1920."
+      de: "Die Basis in Chicago wurde im Februar 1920 bei einem Händler in Kairo gekauft."
+    evidence: [{source: src_swansea_newsletter, locator: "Section on Djedhor, citing Sherman 1981"}]
+  - id: clm_oim_found_at
+    subject: ent_oim_e10589
+    property: found_at
+    status: UNKNOWN
+    text:
+      en: "The sources we read do not say where the Chicago base was found. It came from a dealer."
+      ar: "المصادر التي قرأناها لا تذكر أين عُثر على قاعدة شيكاغو، فقد جاءت من تاجر."
+      de: "Die gelesenen Quellen sagen nicht, wo die Basis in Chicago gefunden wurde. Sie kam aus dem Handel."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, pp. 101-102", stance: silent}, {source: src_swansea_newsletter, locator: "Section on Djedhor", stance: silent}]
+  - id: clm_oim_torso
+    subject: ent_oim_e10589
+    property: same_monument_as
+    object: ent_cairo_4_6_19_1
+    status: INTERPRETATION
+    certainty: PROBABLE
+    text:
+      en: "The Chicago base and the headless statue Cairo 4/6/19/1 were probably parts of one monument, according to the Egypt Centre's curator. They remain two separate records."
+      ar: "يُرجَّح أن قاعدة شيكاغو والتمثال عديم الرأس رقم 4/6/19/1 في القاهرة كانا جزأين من أثر واحد، بحسب أمين مركز مصر في سوانزي. ونحتفظ بهما سجلين منفصلين."
+      de: "Die Basis in Chicago und die kopflose Statue Kairo 4/6/19/1 gehörten laut dem Kurator des Egypt Centre wahrscheinlich zu einem Denkmal. Wir führen sie als zwei getrennte Datensätze."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+  - id: clm_oim_not_je_base
+    subject: ent_oim_e10589
+    property: component_of
+    object: ent_je46341
+    status: REJECTED
+    text:
+      en: "No. The Chicago base does not belong to the Cairo statue JE 46341, which has its own base. The Chicago catalogue calls the Cairo piece 'another statue'."
+      ar: "لا. قاعدة شيكاغو لا تخص تمثال القاهرة JE 46341، فله قاعدته الخاصة. ويصف كتالوج شيكاغو قطعة القاهرة بأنها «تمثال آخر»."
+      de: "Nein. Die Basis in Chicago gehört nicht zur Kairoer Statue JE 46341, denn diese hat einen eigenen Sockel. Der Katalog in Chicago nennt das Kairoer Stück eine „andere Statue“."
+    evidence: [{source: src_daressy_1919, locator: "p. 113", stance: contradicts}, {source: src_isac_catalogue, locator: "No. 52, p. 101", stance: contradicts}]
+  - id: clm_oim_second_statue
+    subject: ent_oim_e10589
+    property: same_as_necropolis_statue
+    status: UNKNOWN
+    text:
+      en: "Whether the Chicago monument is the 'saviour-statue in the necropolis' named in the Cairo text is not known. The sources we read do not settle it."
+      ar: "لا نعرف هل أثر شيكاغو هو «التمثال المنقذ في الجبانة» الذي يذكره نص القاهرة. المصادر التي قرأناها لا تحسم ذلك."
+      de: "Ob das Denkmal in Chicago die im Kairoer Text genannte „Retter-Statue in der Nekropole“ ist, wissen wir nicht. Die gelesenen Quellen klären es nicht."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'", stance: silent}, {source: src_isac_catalogue, locator: "No. 52, pp. 101-102", stance: silent}]
+  - id: clm_oim_represents
+    subject: ent_oim_e10589
+    property: portrays
+    object: ent_djedhor
+    text:
+      en: "The Chicago base belonged to a statue of Djedhor and shows him with his family."
+      ar: "كانت قاعدة شيكاغو لتمثال لجد حور، ويظهر عليها مع أسرته."
+      de: "Die Basis in Chicago gehörte zu einer Statue Djedhors und zeigt ihn mit seiner Familie."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, pp. 101-102"}]
+
+  # ---------- Cairo torso 4/6/19/1 ----------
+  - id: clm_torso_description
+    subject: ent_cairo_4_6_19_1
+    property: description
+    value: "headless torso of a standing, naophorous statue"
+    text:
+      en: "Cairo 4/6/19/1 is a headless standing statue of Djedhor holding a shrine. It is not the healing statue JE 46341."
+      ar: "القطعة 4/6/19/1 في القاهرة تمثال واقف بلا رأس لجد حور يحمل مقصورة، وليست التمثال الشافي JE 46341."
+      de: "Kairo 4/6/19/1 ist eine kopflose Standfigur Djedhors mit einem Schrein. Sie ist nicht die Heilstatue JE 46341."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+  - id: clm_torso_keeper
+    subject: ent_cairo_4_6_19_1
+    property: keeper
+    object: ent_museum_cairo
+    text:
+      en: "The headless statue 4/6/19/1 is in Cairo. We have not found the museum's own record of it."
+      ar: "التمثال عديم الرأس 4/6/19/1 موجود في القاهرة، ولم نجد سجل المتحف الخاص به."
+      de: "Die kopflose Statue 4/6/19/1 befindet sich in Kairo. Einen Eintrag des Museums selbst haben wir nicht gefunden."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+  - id: clm_torso_represents
+    subject: ent_cairo_4_6_19_1
+    property: portrays
+    object: ent_djedhor
+    text:
+      en: "The headless statue 4/6/19/1 is one of several known statues of Djedhor."
+      ar: "التمثال عديم الرأس 4/6/19/1 أحد التماثيل المعروفة لجد حور."
+      de: "Die kopflose Statue 4/6/19/1 ist eine von mehreren bekannten Statuen Djedhors."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+
+  # ---------- 1933 plaster cast ----------
+  - id: clm_cast_replica
+    subject: ent_cast_1933
+    property: replica_of
+    object: ent_je46341
+    text:
+      en: "The piece in Swansea is a plaster cast of the Cairo statue, made in 1933. It is not the ancient original."
+      ar: "القطعة الموجودة في سوانزي قالب جبس لتمثال القاهرة صُنع سنة 1933، وليست الأصل القديم."
+      de: "Das Stück in Swansea ist ein Gipsabguss der Kairoer Statue von 1933, nicht das antike Original."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'The cast of the Djedhor statue'"}, {source: src_swansea_newsletter, locator: "Why was the figure separated from its base for 51 years?"}]
+  - id: clm_cast_material
+    subject: ent_cast_1933
+    property: material
+    value: "plaster"
+    norm: "plaster"
+    text:
+      en: "The cast is made of plaster."
+      ar: "القالب مصنوع من الجبس."
+      de: "Der Abguss besteht aus Gips."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'Back in September 2021'"}]
+  - id: clm_cast_date
+    subject: ent_cast_1933
+    property: date_made
+    value: "1933"
+    norm: "1933"
+    text:
+      en: "The plaster cast was made in 1933."
+      ar: "صُنع قالب الجبس سنة 1933."
+      de: "Der Gipsabguss entstand 1933."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'The cast of the Djedhor statue'"}]
+  - id: clm_cast_maker
+    subject: ent_cast_1933
+    property: made_by
+    object: ent_museum_cairo
+    text:
+      en: "The Cairo Museum made the cast."
+      ar: "صنع المتحف المصري بالقاهرة هذا القالب."
+      de: "Das Museum in Kairo stellte den Abguss her."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'The cast of the Djedhor statue'"}]
+  - id: clm_cast_commissioned
+    subject: ent_cast_1933
+    property: commissioned_by
+    value: "Sir Henry Wellcome"
+    text:
+      en: "Sir Henry Wellcome asked for the cast. He collected objects about medicine, healing and magic."
+      ar: "طلب السير هنري ويلكم صنع القالب، وكان يهتم بجمع ما يتصل بالطب والعلاج والسحر."
+      de: "Sir Henry Wellcome ließ den Abguss anfertigen. Er sammelte Objekte zu Medizin, Heilung und Magie."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'The cast of the Djedhor statue'"}, {source: src_swansea_newsletter, locator: "Why was the figure separated from its base for 51 years?"}]
+  - id: clm_cast_history
+    subject: ent_cast_1933
+    property: history
+    value: "separated by 1971, reunited 29 November 2022"
+    text:
+      en: "By 1971 the cast's figure was at the Petrie Museum in London and its base in Swansea. They were reunited in Swansea on 29 November 2022."
+      ar: "بحلول سنة 1971 كان جسم القالب في متحف بيتري بلندن وقاعدته في سوانزي، ثم اجتمعا في سوانزي يوم 29 نوفمبر 2022."
+      de: "Bis 1971 kam die Figur des Abgusses ins Petrie Museum in London und der Sockel nach Swansea. Am 29. November 2022 wurden sie in Swansea wieder vereint."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'This past Tuesday' and Para. 'The cast of the Djedhor statue'"}, {source: src_swansea_newsletter, locator: "Why was the figure separated from its base for 51 years?"}]
+  - id: clm_cast_keeper
+    subject: ent_cast_1933
+    property: keeper
+    object: ent_egypt_centre
+    text:
+      en: "The plaster cast is at the Egypt Centre in Swansea, numbers W302 (base) and W302a (figure)."
+      ar: "قالب الجبس موجود في مركز مصر بسوانزي برقمي W302 (القاعدة) وW302a (جسم التمثال)."
+      de: "Der Gipsabguss befindet sich im Egypt Centre in Swansea, Nummern W302 (Sockel) und W302a (Figur)."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'This past Tuesday' and Para. 'Since the statue'"}]
+  - id: clm_cast_statue_part
+    subject: ent_cast_1933_statue
+    property: component_of
+    object: ent_cast_1933
+    text:
+      en: "W302a is the figure of the plaster cast."
+      ar: "W302a هو جسم التمثال في قالب الجبس."
+      de: "W302a ist die Figur des Gipsabgusses."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'Since the statue'"}]
+  - id: clm_cast_base_part
+    subject: ent_cast_1933_base
+    property: component_of
+    object: ent_cast_1933
+    text:
+      en: "W302 is the base of the plaster cast."
+      ar: "W302 هو قاعدة قالب الجبس."
+      de: "W302 ist der Sockel des Gipsabgusses."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'Back in September 2021'"}]
+
+  # ---------- 3D model ----------
+  - id: clm_model_represents
+    subject: ent_model_w302
+    property: represents
+    object: ent_cast_1933
+    text:
+      en: "The 3D model shows the plaster cast in Swansea. It is not a scan of the original stone statue."
+      ar: "يعرض الموديل ثلاثي الأبعاد قالب الجبس الموجود في سوانزي، وليس مسحًا للتمثال الحجري الأصلي."
+      de: "Das 3D-Modell zeigt den Gipsabguss in Swansea. Es ist kein Scan der originalen Steinstatue."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'Since the statue' and figure 4"}, {source: src_egypt_centre_3d, locator: "Model title and tags (W302, cast)"}]
+  - id: clm_model_publisher
+    subject: ent_model_w302
+    property: published_by
+    object: ent_egypt_centre
+    text:
+      en: "The Egypt Centre in Swansea published the 3D model on 2 December 2022."
+      ar: "نشر مركز مصر في سوانزي الموديل ثلاثي الأبعاد يوم 2 ديسمبر 2022."
+      de: "Das Egypt Centre in Swansea veröffentlichte das 3D-Modell am 2. Dezember 2022."
+    evidence: [{source: src_egypt_centre_3d, locator: "Uploader and publication date"}]
+  - id: clm_model_scanner
+    subject: ent_model_w302
+    property: scanned_by
+    status: UNKNOWN
+    text:
+      en: "The sources do not name the person who scanned the cast."
+      ar: "لا تذكر المصادر اسم الشخص الذي أجرى المسح للقالب."
+      de: "Die Quellen nennen nicht, wer den Abguss gescannt hat."
+    evidence: [{source: src_egypt_centre_3d, locator: "Model page", stance: silent}, {source: src_egypt_centre_blog, locator: "Para. 'Since the statue'", stance: silent}]
+  - id: clm_model_date
+    subject: ent_model_w302
+    property: date_made
+    value: "between 29 November and 2 December 2022"
+    norm: "2022"
+    text:
+      en: "The cast was scanned after it was reunited on 29 November 2022, and the model was online on 2 December 2022."
+      ar: "أُجري مسح القالب بعد اجتماع قطعتيه يوم 29 نوفمبر 2022، ونُشر الموديل يوم 2 ديسمبر 2022."
+      de: "Der Abguss wurde nach der Zusammenführung am 29. November 2022 gescannt, das Modell ging am 2. Dezember 2022 online."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'This past Tuesday' and Para. 'Since the statue'"}, {source: src_egypt_centre_3d, locator: "Publication date"}]
+  - id: clm_model_licence
+    subject: ent_model_w302
+    property: licence
+    value: "CC BY 4.0"
+    text:
+      en: "The 3D model may be reused under the CC BY 4.0 licence if The Egypt Centre is credited."
+      ar: "يمكن إعادة استخدام الموديل ثلاثي الأبعاد برخصة CC BY 4.0 بشرط ذكر مركز مصر في سوانزي."
+      de: "Das 3D-Modell darf unter der Lizenz CC BY 4.0 weiterverwendet werden, wenn The Egypt Centre genannt wird."
+    evidence: [{source: src_egypt_centre_3d, locator: "Licence field"}]
+
+  # ---------- Djedhor ----------
+  - id: clm_djedhor_who
+    subject: ent_djedhor
+    property: description
+    value: "healer-priest at Athribis"
+    text:
+      en: "Djedhor was a healer-priest at Athribis. The inscriptions call him chief doorkeeper of the god Khenty-Khety and chief overseer of the sacred falcon."
+      ar: "كان جد حور كاهنًا معالجًا في أتريب. تصفه النقوش بأنه كبير حراس أبواب الإله خنتي خيتي والمشرف الأول على الصقر المقدس."
+      de: "Djedhor war Heilpriester in Athribis. Die Inschriften nennen ihn obersten Türhüter des Gottes Chentechtai und obersten Aufseher des heiligen Falken."
+    evidence: [{source: src_attalus, locator: "Introduction and Text A"}, {source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: clm_djedhor_parents
+    subject: ent_djedhor
+    property: parents
+    value: "son of Djedhor and Tasheritentaihet"
+    text:
+      en: "His father was also called Djedhor, and his mother was Tasheritentaihet."
+      ar: "كان والده يُسمى جد حور أيضًا، وكانت والدته تاشريت إن تا إيحت (Tasheritentaihet)."
+      de: "Sein Vater hieß ebenfalls Djedhor, seine Mutter Tascheritentaihet (Tasheritentaihet)."
+    evidence: [{source: src_attalus, locator: "Text A, genealogy"}]
+  - id: clm_djedhor_family
+    subject: ent_djedhor
+    property: family
+    value: "seven sons, four daughters and two wives shown"
+    text:
+      en: "The Chicago base shows him with two wives, seven sons and four daughters."
+      ar: "تُظهره قاعدة شيكاغو مع زوجتين وسبعة أبناء وأربع بنات."
+      de: "Die Basis in Chicago zeigt ihn mit zwei Frauen, sieben Söhnen und vier Töchtern."
+    evidence: [{source: src_isac_catalogue, locator: "No. 52, pp. 101-102"}]
+  - id: clm_djedhor_lived
+    subject: ent_djedhor
+    property: lived
+    value: "reign of Philip Arrhidaeus"
+    text:
+      en: "He lived at Athribis during the reign of Philip Arrhidaeus, about 323–317 BC. His years of birth and death are not given."
+      ar: "عاش في أتريب في عهد فيليب أرهيدايوس، نحو 323–317 قبل الميلاد. ولا تذكر المصادر سنتي ميلاده ووفاته."
+      de: "Er lebte in Athribis zur Zeit Philipp Arrhidaios’, um 323–317 v. Chr. Geburts- und Todesjahr sind nicht angegeben."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know' and Para. 'This inscription highlights'"}]
+  - id: clm_djedhor_falcons
+    subject: ent_djedhor
+    property: falcons
+    value: "cared for living falcons; had unembalmed falcons mummified and buried"
+    text:
+      en: "Djedhor says he cared for the living falcons of the temple and had many unembalmed falcons mummified and buried."
+      ar: "يقول جد حور إنه اعتنى بصقور المعبد الحية، وإنه أمر بتحنيط صقور كثيرة لم تكن محنطة ودفنها."
+      de: "Djedhor berichtet, dass er die lebenden Falken des Tempels versorgte und viele nicht einbalsamierte Falken mumifizieren und bestatten ließ."
+    evidence: [{source: src_attalus, locator: "Text A and Text D, Chamber of Seventy"}]
+  - id: clm_house_cairo
+    subject: ent_djedhor
+    property: embalming_house
+    value: "68 cubits in length and 64 cubits in width"
+    order: "length, width"
+    norm: "68x64 cubits"
+    text:
+      en: "The Cairo text gives the falcons' embalming house he built as 68 by 64 cubits."
+      ar: "يذكر نص القاهرة أن مساحة بيت تحنيط الصقور الذي بناه 68 × 64 ذراعًا."
+      de: "Der Kairoer Text gibt das von ihm gebaute Balsamierungshaus der Falken mit 68 mal 64 Ellen an."
+    evidence: [{source: src_attalus, locator: "Text A, building of the wabet"}]
+  - id: clm_house_chicago
+    subject: ent_djedhor
+    property: embalming_house
+    value: "80 cubits in length and 64 in width"
+    order: "length, width"
+    norm: "80x64 cubits"
+    text:
+      en: "The Chicago text gives 80 by 64 cubits. That both texts mean the same building is an interpretation."
+      ar: "يذكر نص شيكاغو 80 × 64 ذراعًا. والقول إن النصين يقصدان المبنى نفسه تفسير وليس حقيقة مؤكدة."
+      de: "Der Text in Chicago nennt 80 mal 64 Ellen. Dass beide Texte dasselbe Gebäude meinen, ist eine Deutung."
+    evidence: [{source: src_attalus, locator: "Text D, embalming house"}]
+
+  - id: clm_djedhor_statues
+    subject: ent_djedhor
+    property: statues_known
+    value: "several known"
+    text:
+      en: "Several statues of Djedhor are known, according to the Egypt Centre. We record three ancient pieces: JE 46341, the Chicago base, and the headless statue 4/6/19/1. The last two were probably one monument."
+      ar: "تُعرف عدة تماثيل لجد حور بحسب مركز مصر في سوانزي. نسجل منها ثلاث قطع قديمة: JE 46341 وقاعدة شيكاغو والتمثال عديم الرأس 4/6/19/1، ويُرجَّح أن الأخيرتين كانتا أثرًا واحدًا."
+      de: "Laut dem Egypt Centre sind mehrere Statuen Djedhors bekannt. Wir führen drei antike Stücke: JE 46341, die Basis in Chicago und die kopflose Statue 4/6/19/1. Die beiden letzten waren wahrscheinlich ein Denkmal."
+    evidence: [{source: src_egypt_centre_blog, locator: "Para. 'As many readers will know'"}]
+
+  # ---------- Places ----------
+  - id: clm_two_athribis
+    subject: ent_athribis_benha
+    property: different_from
+    object: ent_athribis_sohag
+    text:
+      en: "Two ancient cities are called Athribis: one at Tell Atrib in Benha, and another near Sohag in Upper Egypt. The healing statue JE 46341 comes from Benha."
+      ar: "توجد مدينتان قديمتان باسم أتريبس: واحدة في تل أتريب ببنها، والأخرى قرب سوهاج في صعيد مصر. وقد جاء التمثال الشافي JE 46341 من بنها."
+      de: "Zwei antike Städte heißen Athribis: eine am Tell Atrib in Benha, die andere bei Sohag in Oberägypten. Die Heilstatue JE 46341 stammt aus Benha."
+    evidence: [{source: src_wikidata, locator: "Q755734 and Q755738, coordinates"}, {source: src_cairo_museum, locator: "Place of Discovery field"}]

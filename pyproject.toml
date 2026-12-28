@@ -1,0 +1,38 @@
+[project]
+name = "nilothea"
+version = "0.1.0"
+description = "Heritage intelligence platform: evidence, knowledge graph and multilingual retrieval"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "langgraph>=1.3.6",
+    "onnxruntime>=1.32.0",
+    "pydantic>=2.9",
+    "pyyaml>=6",
+    "qdrant-client>=1.21.0",
+    "snowballstemmer>=3.2.1",
+    "tokenizers>=1.0.1",
+    "uvicorn>=0.30",
+]
+
+[project.optional-dependencies]
+llm = ["anthropic>=1"]  # only for NILOTHEA_LLM=anthropic; see answers/story.py
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nilothea"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+ignore = [
+    "RUF012", # the lists it means are constants and Pydantic fields
+    "SIM114", # the rules read better one by one
+]

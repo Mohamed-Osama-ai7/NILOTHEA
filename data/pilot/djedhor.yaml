@@ -1,0 +1,196 @@
+entities:
+  - {id: ent_statue_cairo, type: object, labels: {en: "Healing statue of Djedhor the Saviour", ar: "التمثال الشافي لجد حور المنقذ", de: "Heilstatue des Djedhor des Retters"}, identifiers: {cairo_je: "JE 46341", trismegistos: "TM 58328"}}
+  - {id: ent_base_chicago, type: object, labels: {en: "Statue base of Djedhor", ar: "قاعدة تمثال جد حور", de: "Statuenbasis des Djedhor"}, identifiers: {isac: "OIM E10589"}}
+  - {id: ent_cast_swansea, type: object, labels: {en: "Plaster cast of the Cairo statue", ar: "قالب جبس لتمثال القاهرة", de: "Gipsabguss der Kairoer Statue"}, identifiers: {egypt_centre: "W302"}}
+  - {id: ent_model_3d, type: digital_asset, labels: {en: "3D model of the cast", ar: "موديل ثلاثي الأبعاد للقالب", de: "3D-Modell des Abgusses"}, identifiers: {sketchfab: "6d103e81f2d34611a7416d5e23c3d4ca"}}
+  - {id: ent_djedhor, type: person, labels: {en: "Djedhor the Saviour", ar: "جد حور المنقذ", de: "Djedhor der Retter"}}
+  - {id: ent_athribis_benha, type: place, labels: {en: "Athribis (Tell Atrib, Benha)", ar: "أتريب (تل أتريب، بنها)", de: "Athribis (Tell Atrib, Benha)"}, identifiers: {wikidata: "Q755734"}, latitude: 30.466667, longitude: 31.183333}
+  - {id: ent_athribis_sohag, type: place, labels: {en: "Athribis (near Sohag)", ar: "أتريبس (قرب سوهاج)", de: "Athribis (bei Sohag)"}, identifiers: {wikidata: "Q755738"}, latitude: 26.511375, longitude: 31.6653}
+  - {id: ent_philip, type: period, labels: {en: "Reign of Philip Arrhidaeus (323–317 BC)", ar: "عهد فيليب أرهيدايوس (323–317 ق.م)", de: "Regierung des Philipp Arrhidaios (323–317 v. Chr.)"}}
+  - {id: ent_museum_cairo, type: institution, labels: {en: "Egyptian Museum, Cairo", ar: "المتحف المصري بالقاهرة", de: "Ägyptisches Museum Kairo"}}
+  - {id: ent_isac, type: institution, labels: {en: "ISAC Museum, Chicago", ar: "متحف معهد دراسة الثقافات القديمة، شيكاغو", de: "ISAC-Museum, Chicago"}}
+  - {id: ent_egypt_centre, type: institution, labels: {en: "The Egypt Centre, Swansea", ar: "مركز مصر، سوانزي", de: "The Egypt Centre, Swansea"}}
+
+assertions:
+  - id: ev_identity
+    about: [ent_djedhor, ent_statue_cairo]
+    status: documented
+    text:
+      en: "Djedhor was a healer-priest at Athribis. The inscriptions call him chief doorkeeper of the god Khenty-Khety and chief overseer of the sacred falcon."
+      ar: "كان جد حور كاهنًا معالجًا في أتريب. تصفه النقوش بأنه كبير حراس أبواب الإله خنتي خيتي والمشرف الأول على الصقر المقدس."
+      de: "Djedhor war Heilpriester in Athribis. Die Inschriften nennen ihn obersten Türhüter des Gottes Chentechtai und obersten Aufseher des heiligen Falken."
+    asks: {en: ["Who was Djedhor", "What was his job and titles"], ar: ["من هو جد حور", "ما وظيفته وألقابه"], de: ["Wer war Djedhor", "Welchen Beruf und welche Titel hatte er"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Text A, opening titles"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: ev_purpose
+    about: [ent_statue_cairo]
+    status: documented
+    text:
+      en: "The inscriptions were meant to protect and heal people from the venom of snakes and scorpions."
+      ar: "كان الغرض من النقوش حماية الناس وعلاجهم من سم الثعابين والعقارب."
+      de: "Die Inschriften sollten Menschen vor dem Gift von Schlangen und Skorpionen schützen und sie heilen."
+    asks: {en: ["What was the statue for", "What do the texts protect against", "Why is it covered in writing"], ar: ["ما الغرض من التمثال", "ما فائدة الكتابة والنصوص عليه"], de: ["Wozu diente die Statue", "Warum trägt sie Texte"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Text A, address to priests and scribes"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: ev_water
+    about: [ent_statue_cairo]
+    status: interpreted
+    text:
+      en: "Water was probably poured over the statue so that it took up the power of the spells. The patient then drank it."
+      ar: "يُرجَّح أن الماء كان يُسكب على التمثال ليكتسب قوة التعاويذ، ثم يشربه المريض."
+      de: "Vermutlich goss man Wasser über die Statue, damit es die Kraft der Sprüche aufnahm. Der Kranke trank es anschließend."
+    asks: {en: ["How was the statue used to heal the sick", "What was the water for"], ar: ["كيف كان المرضى يستخدمون التمثال للعلاج", "ما دور الماء"], de: ["Wie nutzten Kranke die Statue zur Heilung", "Wozu diente das Wasser"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: ev_horus_stela
+    about: [ent_statue_cairo]
+    status: documented
+    text:
+      en: "The front of the statue carries a stela of the child Horus standing on crocodiles, a common image on healing objects."
+      ar: "تحمل واجهة التمثال لوحة لحورس الطفل واقفًا على التماسيح، وهي صورة شائعة على أدوات العلاج."
+      de: "Die Vorderseite trägt eine Stele mit dem Horuskind auf Krokodilen, ein verbreitetes Bild auf Heilobjekten."
+    asks: {en: ["What is on the front", "Who is the child standing on crocodiles"], ar: ["ماذا يوجد على الواجهة", "من الطفل الواقف على التماسيح"], de: ["Was ist vorne zu sehen", "Wer ist das Kind auf den Krokodilen"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_cairo_museum, locator: "Object title and description"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: ev_cat_spell
+    about: [ent_statue_cairo]
+    status: documented
+    text:
+      en: "One spell tells of a cat, called the daughter of the sun god Re, stung by a scorpion. It places each part of her body under a god's protection, then applies the cure to a human patient."
+      ar: "تحكي إحدى التعاويذ عن قطة، توصف بأنها ابنة إله الشمس رع، لدغها عقرب. تضع التعويذة كل جزء من جسدها تحت حماية إله، ثم تنقل الشفاء إلى المريض."
+      de: "Ein Spruch erzählt von einer Katze, der Tochter des Sonnengottes Re, die ein Skorpion gestochen hat. Er stellt jeden Körperteil unter den Schutz einer Gottheit und überträgt die Heilung dann auf den kranken Menschen."
+    asks: {en: ["What is the story of the cat and the scorpion"], ar: ["ما قصة القطة والعقرب"], de: ["Was ist die Geschichte von der Katze und dem Skorpion"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Text C, chapter to conjure for the cat"}]
+  - id: ev_date
+    about: [ent_statue_cairo, ent_philip]
+    status: documented
+    text:
+      en: "The statue names King Philip Arrhidaeus, which dates it to 323–317 BC, just after Alexander the Great."
+      ar: "يذكر التمثال اسم الملك فيليب أرهيدايوس، وهذا يؤرخه بين 323 و317 قبل الميلاد، بعد الإسكندر الأكبر مباشرة."
+      de: "Die Statue nennt König Philipp Arrhidaios. Damit ist sie in die Jahre 323–317 v. Chr. datiert, kurz nach Alexander dem Großen."
+    asks: {en: ["When was the statue made", "How old is it", "Which king and period"], ar: ["متى صُنع التمثال", "كم عمره", "في أي عصر وعهد أي ملك"], de: ["Wann wurde die Statue hergestellt", "Wie alt ist sie", "Welcher König und welche Zeit"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Introduction and Text B"}, {source: src_cairo_museum, locator: "Period field"}]
+  - id: ev_findspot
+    about: [ent_statue_cairo, ent_athribis_benha]
+    status: documented
+    text:
+      en: "The statue was found at Athribis, the ancient city at Tell Atrib in modern Benha."
+      ar: "عُثر على التمثال في أتريب، المدينة القديمة في تل أتريب ببنها الحالية."
+      de: "Die Statue wurde in Athribis gefunden, der antiken Stadt am Tell Atrib im heutigen Benha."
+    asks: {en: ["Where was the statue found or discovered"], ar: ["أين عُثر على التمثال", "مكان اكتشاف التمثال"], de: ["Wo wurde die Statue gefunden oder entdeckt"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_cairo_museum, locator: "Place of discovery field"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?"}]
+  - id: ev_material
+    about: [ent_statue_cairo]
+    status: debated
+    text:
+      en: "Sources disagree about the stone. The Egyptian Museum describes it as granodiorite, while the Egypt Centre newsletter calls it black basalt."
+      ar: "تختلف المصادر في نوع الحجر. يصفه المتحف المصري بأنه جرانوديوريت، بينما تسميه نشرة مركز مصر في سوانزي بازلتًا أسود."
+      de: "Die Quellen nennen verschiedene Gesteine. Das Ägyptische Museum beschreibt Granodiorit, der Newsletter des Egypt Centre schwarzen Basalt."
+    asks: {en: ["What is the statue made of", "What stone or material"], ar: ["من أي حجر صُنع التمثال", "ما مادة التمثال"], de: ["Aus welchem Stein oder Material besteht die Statue"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_cairo_museum, locator: "Material field", says: "granodiorite"}, {source: src_tla, locator: "Object record, material", says: "granodiorite"}, {source: src_swansea_newsletter, locator: "So who was Djedhor?", says: "black basalt"}]
+  - id: ev_keeper_cairo
+    about: [ent_statue_cairo, ent_museum_cairo]
+    status: documented
+    text:
+      en: "The original statue is in the Egyptian Museum in Cairo, number JE 46341."
+      ar: "التمثال الأصلي موجود في المتحف المصري بالقاهرة برقم JE 46341."
+      de: "Das Original steht im Ägyptischen Museum in Kairo, Nummer JE 46341."
+    asks: {en: ["Where is the original statue now", "Which museum has it today"], ar: ["أين يوجد التمثال الأصلي الآن", "في أي متحف"], de: ["Wo steht das Original heute", "In welchem Museum"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_cairo_museum, locator: "Object record"}, {source: src_attalus, locator: "Text A heading"}]
+  - id: ev_chicago_base
+    about: [ent_base_chicago, ent_isac, ent_djedhor]
+    status: documented
+    text:
+      en: "Chicago holds the base of another statue of Djedhor, number 10589. It was bought from a dealer in Cairo in February 1920."
+      ar: "تحتفظ شيكاغو بقاعدة تمثال آخر لجد حور برقم 10589، اشتُريت من تاجر في القاهرة في فبراير 1920."
+      de: "In Chicago befindet sich die Basis einer anderen Statue des Djedhor, Nummer 10589. Sie wurde im Februar 1920 bei einem Händler in Kairo gekauft."
+    asks: {en: ["What is in Chicago"], ar: ["ماذا يوجد في شيكاغو"], de: ["Was befindet sich in Chicago"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Introduction and Text D heading"}, {source: src_swansea_newsletter, locator: "The dispersal section"}]
+  - id: ev_second_statue
+    about: [ent_statue_cairo, ent_djedhor]
+    status: documented
+    text:
+      en: "The Cairo text says the same inscriptions were also placed on a second 'Saviour' statue in the necropolis."
+      ar: "يذكر نص القاهرة أن النقوش نفسها وُضعت أيضًا على تمثال «منقذ» ثانٍ في الجبانة."
+      de: "Der Kairoer Text sagt, dass dieselben Inschriften auch auf einer zweiten „Retter“-Statue in der Nekropole angebracht wurden."
+    asks: {en: ["Was there a second statue"], ar: ["هل كان هناك تمثال ثانٍ"], de: ["Gab es eine zweite Statue"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Text A, statement of the priest Wahibre"}]
+  - id: ev_same_statue_question
+    about: [ent_base_chicago, ent_statue_cairo]
+    status: unknown
+    text:
+      en: "We do not know whether the Chicago base belonged to that second statue. The sources we have read do not settle it."
+      ar: "لا نعرف هل كانت قاعدة شيكاغو تخص ذلك التمثال الثاني. المصادر التي قرأناها لا تحسم الأمر."
+      de: "Ob die Basis in Chicago zu dieser zweiten Statue gehörte, wissen wir nicht. Die gelesenen Quellen klären es nicht."
+    asks: {en: ["Does the Chicago base belong to the same statue"], ar: ["هل قاعدة شيكاغو من التمثال نفسه"], de: ["Gehört die Basis in Chicago zur selben Statue"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Introduction; Text A, statement of Wahibre; Text D"}]
+  - id: ev_embalming_house
+    about: [ent_statue_cairo, ent_base_chicago]
+    status: debated
+    text:
+      en: "Both texts describe the falcons' embalming house that Djedhor built, but with different lengths: 68 by 64 cubits in the Cairo text and 80 by 64 in the Chicago text."
+      ar: "يصف النصان بيت تحنيط الصقور الذي بناه جد حور، لكن بطولين مختلفين: 68 × 64 ذراعًا في نص القاهرة و80 × 64 في نص شيكاغو."
+      de: "Beide Texte beschreiben das Balsamierungshaus der Falken, das Djedhor errichtete, aber mit verschiedenen Längen: 68 mal 64 Ellen im Kairoer Text, 80 mal 64 im Text aus Chicago."
+    asks: {en: ["How big was the embalming house he built"], ar: ["ما مساحة بيت التحنيط الذي بناه"], de: ["Wie groß war das Balsamierungshaus, das er baute"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Text A, building of the wabet", says: "68 x 64 cubits"}, {source: src_attalus, locator: "Text D, embalming house", says: "80 x 64 cubits"}]
+  - id: ev_falcons
+    about: [ent_djedhor]
+    status: documented
+    text:
+      en: "Djedhor says he cared for the living falcons of the temple and had many unembalmed falcons mummified and buried."
+      ar: "يقول جد حور إنه اعتنى بصقور المعبد الحية، وإنه أمر بتحنيط صقور كثيرة لم تكن محنطة ودفنها."
+      de: "Djedhor berichtet, dass er die lebenden Falken des Tempels versorgte und viele nicht einbalsamierte Falken mumifizieren und bestatten ließ."
+    asks: {en: ["What did he do for the sacred birds"], ar: ["ماذا فعل للصقور والطيور المقدسة"], de: ["Was tat er für die heiligen Vögel"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_attalus, locator: "Text A and Text D, Chamber of Seventy"}]
+  - id: ev_cast
+    about: [ent_cast_swansea, ent_statue_cairo, ent_egypt_centre]
+    status: documented
+    text:
+      en: "A plaster cast was made from the Cairo original in 1933 for Sir Henry Wellcome. Its figure and base were separated around 1971 and reunited in Swansea about 51 years later."
+      ar: "صُنع قالب جبس من أصل القاهرة سنة 1933 للسير هنري ويلكم. انفصل التمثال عن قاعدته نحو سنة 1971، ثم اجتمعا من جديد في سوانزي بعد نحو 51 عامًا."
+      de: "1933 wurde für Sir Henry Wellcome ein Gipsabguss des Kairoer Originals angefertigt. Figur und Basis wurden um 1971 getrennt und rund 51 Jahre später in Swansea wieder vereint."
+    asks: {en: ["Who asked for the plaster copy", "Why is there a copy in Swansea"], ar: ["من طلب نسخة الجبس", "لماذا توجد نسخة في سوانزي"], de: ["Wer ließ die Gipskopie herstellen", "Warum gibt es eine Kopie in Swansea"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_swansea_newsletter, locator: "Why was the figure separated from its base for 51 years?"}]
+  - id: ev_model_is_cast
+    about: [ent_model_3d, ent_cast_swansea]
+    status: documented
+    text:
+      en: "The 3D model shows the Swansea plaster cast, not a scan of the original stone statue."
+      ar: "يعرض الموديل ثلاثي الأبعاد قالب الجبس الموجود في سوانزي، وليس مسحًا للتمثال الحجري الأصلي."
+      de: "Das 3D-Modell zeigt den Gipsabguss in Swansea, keinen Scan der originalen Steinstatue."
+    asks: {en: ["Is the 3D model a scan of the real original"], ar: ["هل الموديل ثلاثي الأبعاد مسح للتمثال الحقيقي"], de: ["Ist das 3D-Modell ein Scan des echten Originals"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_egypt_centre_3d, locator: "Model title and tags (W302, cast)", use: display}]
+  - id: ev_two_athribis
+    about: [ent_athribis_benha, ent_athribis_sohag]
+    status: documented
+    text:
+      en: "Two ancient cities are called Athribis: one at Tell Atrib in Benha, and another near Sohag in Upper Egypt. This statue comes from Benha."
+      ar: "توجد مدينتان قديمتان باسم أتريبس: واحدة في تل أتريب ببنها، والأخرى قرب سوهاج في صعيد مصر. هذا التمثال من بنها."
+      de: "Zwei antike Städte heißen Athribis: eine am Tell Atrib in Benha, die andere bei Sohag in Oberägypten. Diese Statue stammt aus Benha."
+    asks: {en: ["Is there another city called Athribis"], ar: ["هل توجد مدينة أخرى باسم أتريبس"], de: ["Gibt es eine andere Stadt namens Athribis"]}
+    review: {en: draft, ar: draft, de: draft}
+    citations: [{source: src_wikidata, locator: "Q755734 and Q755738, coordinates"}, {source: src_cairo_museum, locator: "Place of discovery field"}]
+
+relations:
+  - {subject: ent_statue_cairo, predicate: P138_represents, object: ent_djedhor, assertion: ev_identity}
+  - {subject: ent_statue_cairo, predicate: found_at, object: ent_athribis_benha, assertion: ev_findspot}
+  - {subject: ent_statue_cairo, predicate: dated_to, object: ent_philip, assertion: ev_date}
+  - {subject: ent_statue_cairo, predicate: P50_has_current_keeper, object: ent_museum_cairo, assertion: ev_keeper_cairo}
+  - {subject: ent_base_chicago, predicate: P138_represents, object: ent_djedhor, assertion: ev_chicago_base}
+  - {subject: ent_base_chicago, predicate: P50_has_current_keeper, object: ent_isac, assertion: ev_chicago_base}
+  - {subject: ent_cast_swansea, predicate: cast_of, object: ent_statue_cairo, assertion: ev_cast}
+  - {subject: ent_cast_swansea, predicate: P50_has_current_keeper, object: ent_egypt_centre, assertion: ev_cast}
+  - {subject: ent_model_3d, predicate: digitizes, object: ent_cast_swansea, assertion: ev_model_is_cast}
+  - {subject: ent_athribis_benha, predicate: different_from, object: ent_athribis_sohag, assertion: ev_two_athribis}

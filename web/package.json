@@ -1,0 +1,33 @@
+{
+  "name": "nilothea-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/next.mjs dev -p 3000",
+    "build": "node scripts/next.mjs build",
+    "start": "node scripts/next.mjs start -p 3000",
+    "check": "tsc --noEmit",
+    "model": "node scripts/model.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@fontsource-variable/el-messiri": "6.0.0",
+    "@react-three/fiber": "9.8.2",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.188.0",
+    "uqr": "^0.1.2"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/three": "0.188.0",
+    "meshoptimizer": "1.3.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,285 @@
+# Words that show what a question asks (lower-case groups) and which record it means (groups starting with rec_).
+# A native speaker can review this file without reading code. Words are reduced to stems when loaded.
+# ignore: words that never change what is asked. Any word listed nowhere stops the answer, on purpose.
+phrases:  # applied first, on normalised text; the result is one word
+  "من غير راس|بدون راس|بلا راس|مقطوع الراس": مقصوره
+  "healing statue|heilstatue": statue
+  "\\bwas steht (auf|an)\\b": was inschrift
+  "djed ?-?he?o?r|dj?ed ?-?her|djedḥor|zedher|جد ?-?حور|چد ?-?حور|جيد ?حور": djedhor
+  "djedhor (the )?savi?o?u?r|djedhor (der |des |den |dem )?retters?|djedhor المنقذ": djedhor
+  "je ?-?46341|\\b46341\\b": rec_je_number
+  "w ?302 ?a\\b": rec_cast_statue_number
+  "w ?302\\b": rec_cast_base_number
+  "(oim |oi |isac )?\\be? ?10589\\b": rec_oim_number
+  "4 ?/ ?6 ?/ ?19 ?/ ?1\\b": rec_torso_number
+  "ثلاثيه? ال?ابعاد|\\b3 ?-?d\\b|\\bthree ?-?dimensional|\\b3 ?دي\\b|ثري دي": 3d
+  "philipp? arrh?idaio?e?u?s|فيليب ارهيدايوس|فيليب اريدايوس": rec_philip_name
+  "alexander (the great|dem gro(ss|ß)en|der gro(ss|ß)e)|الاسكندر الاكبر": alexander
+  "tell? ?-?atrib|تل ال?اتريب": rec_benha_name
+  "cc ?-?by|creative commons": licence
+  "\\bcan (i|we|you|one) (find|see)\\b|\\bfinde ich\\b|\\bkann (ich|man) .{0,40}(finden|sehen)\\b": seenow
+  "\\bcan (i|we) (re)?use\\b|\\bdarf (ich|man)\\b": licence
+  "\\bcome from\\b|\\bcame from\\b|\\bstammt\\b|\\bstammen\\b": comefrom
+
+en:
+  who: who whom whose
+  when: when
+  where: where
+  what: what whats
+  which: which
+  why: why
+  how: how
+  much: much many
+  yesno: is are was were does did do has have had can could do did does
+  now: now today currently still seenow
+  find: find found discover discovered discovery unearth unearthed excavate excavated excavation dig dug
+  finder: finder discoverer excavator
+  place: place location spot site
+  date: date year day month
+  king: king pharaoh ruler queen
+  rule: rule ruled reign reigned
+  make: make made making create created creation carve carved sculpt sculpted build built produce produced construct constructed
+  maker: maker sculptor artist creator craftsman carver
+  of: of from
+  order: order ordered commission commissioned request requested ask asked wanted
+  old: old age
+  period: period era century dynasty dating dates
+  before: older younger first earlier later before
+  size: size sizes dimension dimensions measure measures measurement measurements height width length depth
+  big: big tall large high wide long deep small
+  weight: weigh weighs weight heavy
+  material: material stone rock
+  matname: granite granodiorite basalt gold golden limestone wood wooden bronze marble silver
+  museum: museum
+  keep: keep kept keeps display displayed exhibit exhibited see hold holds held own owns house housed located stand stands seenow
+  buy: buy bought purchase purchased acquire acquired sell sold dealer get got comefrom arrive arrived reach reached
+  purpose: purpose function use used uses useful meant meaning
+  protect: protect protects protection against venom poison snake snakes scorpion scorpions
+  water: water poured pour drink drank
+  sick: sick patient patients ill heal healed healing cure cured treat treatment
+  front: front stela stele
+  show: show shows depict depicts depicted represent represents portray portrays shown
+  child: child horus crocodile crocodiles
+  cat: cat animal
+  story: story spell spells tale
+  text: text texts inscription inscriptions writing written write hieroglyphs hieroglyphic words covered say says
+  bird: bird birds falcon falcons hawk hawks
+  care: care look cared treated
+  bury: bury buried burial mummify mummified
+  tomb: tomb grave
+  house: house building
+  embalm: embalming mummification
+  father: father mother parents parent son
+  family: wife wives child children sons daughters daughter family married
+  job: job title titles profession work occupation priest
+  born: born birth
+  die: die died death dead
+  live: live lived living life
+  original: original real genuine authentic ancient
+  copy: copy replica duplicate fake
+  same: same belong belongs part missing match fit fits related relation relationship connected connection
+  other: second another other two
+  scan: scan scanned scanning
+  publish: publish published upload uploaded
+  licence: licence license copyright reuse download permission reused website commercial
+  price: cost costs price worth
+  hours: opening hours open opens ticket tickets
+  history: history separated reunited separate reunite moved travel happened happen
+  exist: there exists
+  tell: tell describe about information
+  statue: statue sculpture figure
+  base: base pedestal socle plinth
+  piece: piece object item artefact artifact thing
+  rec_cast: cast plaster copy replica w302
+  rec_model: 3d model
+  rec_torso: torso headless naophorous shrine
+  rec_chicago: chicago isac
+  rec_swansea: swansea wellcome
+  rec_cairo: cairo tahrir
+  rec_egypt_centre: centre center
+  rec_athribis: athribis
+  rec_benha: benha banha
+  rec_sohag: sohag
+  rec_djedhor: djedhor
+  rec_person: he him his
+  rec_philip: philip arrhidaeus
+  ignore: a an the this that these those it its they them their to in on at by for with and or be been being i me you we us our man my america states united much tell else than up mentioned do we you
+    after please exactly really actually archaeologists archaeologist people someone person name named called near one city town
+    egyptian egypt very so any some known know did does kind type sort into carry famous well modern near situated standing on as
+  name: name names named called
+  wrote: wrote author
+
+
+de:
+  who: wer wem wen wessen
+  when: wann
+  where: wo woher
+  what: was woraus
+  which: welcher welche welches welchem welchen
+  why: warum wozu wofür weshalb
+  how: wie
+  much: viel viele
+  yesno: ist sind war waren hat hatte haben wurde wurden gibt kann
+  now: heute jetzt aktuell noch seenow
+  find: gefunden finden fand entdeckt entdeckte entdecken ausgegraben ausgrabung entdeckung fund finde
+  finder: finder entdecker ausgräber
+  place: ort fundort stelle fundstelle
+  date: datum jahr tag monat
+  king: könig pharao herrscher königin
+  rule: regierte regierung herrschte
+  make: gemacht machte hergestellt herstellen herstellte geschaffen schuf gebaut baute erschaffen gefertigt angefertigt anfertigen erbaut entstand entstanden erstellt erstellte
+  maker: bildhauer künstler schöpfer hersteller
+  of: aus von besteht bestehen woraus
+  order: beauftragte beauftragt bestellte bestellt auftrag auftraggeber ließ lassen
+  old: alt alter
+  period: zeit epoche jahrhundert dynastie datiert
+  before: älter jünger zuerst früher später
+  size: größe maße abmessungen höhe breite länge tiefe masse
+  big: groß hoch breit lang tief klein
+  weight: wiegt schwer gewicht wiegen
+  material: material stein gestein woraus besteht bestehen
+  matname: granit granodiorit basalt gold kalkstein holz bronze marmor silber
+  museum: museum
+  keep: steht aufbewahrt ausgestellt befindet gehört sehen besitzt seenow
+  buy: gekauft kaufte erworben erwarb verkauft händler comefrom kam kamen gelangte
+  purpose: zweck diente dienten dient funktion benutzt verwendet nutzten nutzen gebraucht
+  protect: schützen schutz gegen gift schlangen schlange skorpione skorpion
+  water: wasser goss getrunken trank gegossen
+  sick: kranke kranken patienten heilen heilung geheilt
+  front: vorne vorderseite stele
+  show: zeigt zeigen dargestellt darstellt stellt dar abgebildet
+  child: kind horus krokodil krokodile krokodilen
+  cat: katze
+  story: geschichte spruch erzählt
+  text: text texte inschrift inschriften hieroglyphen geschrieben schrift
+  bird: vogel vögel falke falken
+  care: sorgte kümmerte
+  bury: begraben bestattet beerdigt bestatten mumifiziert
+  tomb: grab
+  house: haus gebäude balsamierungshaus
+  embalm: balsamierung balsamierungshaus einbalsamierung
+  father: vater mutter eltern sohn vaters
+  family: frau frauen ehefrau kinder söhne töchter familie verheiratet
+  job: beruf titel arbeit priester
+  born: geboren geburt
+  die: starb gestorben tod
+  live: lebte gelebt leben
+  original: original echte echt echten originale antike
+  copy: kopie nachbildung replik fälschung
+  same: selben dieselbe derselben gehört teil fehlende passt zusammen verbindung verwandt gleiche gleichen
+  other: zweite zweiten andere anderen weitere weiteren
+  scan: scan gescannt scannte
+  publish: veröffentlicht veröffentlichte hochgeladen
+  licence: licence lizenz urheberrecht herunterladen nutzung kommerziell darf verwenden
+  price: kostet kosten gekostet preis wert
+  hours: öffnet öffnungszeiten geöffnet eintritt
+  history: getrennt vereint geschah passierte
+  exist: es
+  tell: erzähl beschreibe information informationen über
+  statue: statue figur skulptur heilstatue statuen
+  base: basis sockel statuenbasis
+  piece: stück objekt gegenstand
+  rec_cast: abguss gipsabguss gips kopie gipskopie
+  rec_model: 3d modell
+  rec_torso: torso kopflose kopflosen schrein
+  rec_chicago: chicago
+  rec_swansea: swansea wellcome
+  rec_cairo: kairo kairoer
+  rec_egypt_centre: centre
+  rec_athribis: athribis
+  rec_benha: benha
+  rec_sohag: sohag
+  rec_djedhor: djedhor
+  rec_person: er ihn seine sein ihm
+  rec_philip: philipp arrhidaios
+  ignore: tat der die das den dem des ein eine einen einem einer eines diese dieser dieses sie ihr in im am an auf bei mit zu zum zur nach amerika mann tier noch als ich erwähnt genannt
+    und oder man bitte genau es liegt so sehr für archäologen leute jemand name hieß heißt nahe stadt ägypten ägyptische ägyptischen um bekannt dort hier nicht selbst stehende steh
+  name: name namen hieß heißt hießen heißen
+  wrote: schrieb verfasste verfasser autor
+
+
+ar:
+  who: مين من
+  when: متى امتى إمتى
+  where: أين فين وين منين
+  what: ما ماذا إيه ايه
+  which: أي أية
+  why: لماذا ليه لِمَ علشان
+  how: كيف إزاي ازاي
+  much: كم كام
+  yesno: هل كان كانت
+  now: الآن دلوقتي اليوم حاليا حالياً النهارده لسه لسة
+  find: اكتشف اكتشفوا اكتشاف اكتشفه عثر عثروا العثور لقى لقوا لقي لقوه لقاه اتلقى وجدوا وجده وجد ظهر اتلقي استخرج
+  finder: مكتشف مكتشفه
+  place: مكان موقع موضع
+  date: تاريخ سنة عام يوم شهر
+  king: ملك الملك فرعون
+  rule: حكم يحكم
+  make: صنع صُنع صنعه صنعوا اتصنع اتعمل عمل عمله عملوا نحت نحته بنى بناه مصنوع معمول صناعة أنشأ
+  maker: صانع نحات فنان
+  of: zzof
+  order: طلب طلبه أمر كلف
+  old: عمر عمره قديم
+  period: عصر عهد فترة قرن أسرة زمن
+  before: أقدم أحدث قبل أسبق
+  size: حجم مقاس مقاسات أبعاد طول ارتفاع عرض مساحة قياسات
+  big: كبير طويل
+  weight: وزن وزنه يزن
+  material: مادة حجر خامة نوع
+  matname: جرانيت جرانوديوريت بازلت ذهب خشب برونز رخام فضة
+  museum: متحف
+  keep: يوجد موجود محفوظ معروض يُعرض يعرض بيتعرض أشوفه صاحب ألاقي الاقي أشوف ألاقيه
+  buy: اشترى اشتروا اشتُري اشتروه تاجر جه جاء جت وصل جت جات
+  purpose: غرض فائدة فايدة وظيفة استخدام هدف لزمة لازمة
+  protect: حماية يحمي سم ثعابين ثعبان عقارب عقرب
+  water: ماء مياه المية ميه يسكب شرب بتشرب بيشربوا يشربوا يشربون
+  sick: مرضى مريض علاج شفاء يعالج يشفي يستخدمون
+  front: واجهة لوحة
+  show: يظهر يصور يمثل بيمثل بتاع بتاعت
+  child: طفل حورس تماسيح تمساح
+  cat: قطة قطه حيوان
+  story: قصة حكاية تعويذة
+  text: نص نصوص نقش نقوش كتابة كتابات مكتوب كلام
+  bird: طير طيور صقر صقور
+  care: فعل اعتنى
+  bury: دفن اندفن دُفن مدفون حنط تحنيط اتدفن
+  tomb: قبر مقبرة
+  house: بيت مبنى
+  embalm: تحنيط
+  father: والد أب الأب أبو أم الأم والدة والده والدته أبوه أمه ابن
+  family: زوجة زوجات أولاد أبناء بنات عائلة أسرته متزوج متجوز
+  job: وظيفة وظيفته ألقاب ألقابه لقب شغل شغله مهنة كاهن بيشتغل يشتغل يعمل
+  born: وُلد ولد اتولد ميلاد
+  die: مات وفاة توفي موت
+  live: عاش عايش حياة
+  original: أصلي الأصلي أصل حقيقي
+  copy: نسخة مقلد
+  same: نفس نفسه جزء تخص تابعة ناقصة مفقودة علاقة ينتمي
+  other: ثاني تاني آخر تانية
+  scan: مسح صوّر سكان
+  publish: نشر نشره رفع
+  licence: licence رخصة ترخيص حقوق تحميل استخدم أستخدم مرخص
+  price: سعر ثمن تكلفة كلّف بكام تمن
+  hours: مواعيد زيارة فتح يفتح تذكرة تذاكر
+  history: انفصل اجتمع حصل حدث
+  exist: هناك
+  tell: احكي احكيلي معلومات حدثني
+  statue: تمثال تمثال تماثيل
+  base: قاعدة قاعده
+  piece: قطعة قطعه شيء حاجة
+  rec_cast: قالب جبس نسخة الجبس
+  rec_model: 3d موديل مجسم نموذج
+  rec_torso: مقصورة
+  rec_chicago: شيكاغو
+  rec_swansea: سوانزي ويلكم
+  rec_cairo: قاهرة
+  rec_egypt_centre: مركز
+  rec_athribis: أتريب أتريبس
+  rec_benha: بنها
+  rec_sohag: سوهاج
+  rec_djedhor: djedhor
+  rec_person: zzperson
+  rec_philip: فيليب
+  ignore: هو هي هم في على إلى الي عن مع و أو ان أن هذا هذه ده دي دا اللي الذي التي به بها له لها عليه عليها تقع تقع يقع كل كانوا المصري مصر مصرية بالضبط علماء الآثار آثار مدينة بعد قوي جدا لو سمحت انه إنه بلا رأس ناس ب ل دول واقف الواقف مرة موقعها بين سنتي سم متر وقت ساعة وقتها فرق بيها قوي راجل الناس امريكا اللي منه منها فيه فيها
+  name: اسم اسمه اسماء أسماء
+  wrote: كتب كتبه كتبوا كاتب مؤلف

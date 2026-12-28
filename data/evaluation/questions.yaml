@@ -1,0 +1,53 @@
+# expect: accepted evidence ids; an empty list means the platform must decline.
+# split: thresholds are chosen on "dev" only; "test" is for reporting.
+# Written by the same author as the search hints, so scores are optimistic until outsiders add questions.
+questions:
+  - {lang: en, split: dev, q: "Who was Djedhor?", expect: [ev_identity]}
+  - {lang: en, split: dev, q: "What kind of stone is it carved from?", expect: [ev_material]}
+  - {lang: en, split: dev, q: "How did sick people use the water?", expect: [ev_water]}
+  - {lang: en, split: dev, q: "Where is the original statue today?", expect: [ev_keeper_cairo]}
+  - {lang: en, split: dev, q: "Is the 3D model a scan of the real statue?", expect: [ev_model_is_cast]}
+  - {lang: en, split: dev, q: "Which king ruled when it was made?", expect: [ev_date]}
+  - {lang: en, split: dev, q: "How much did the statue cost?", expect: []}
+  - {lang: en, split: dev, q: "Who built the Great Pyramid?", expect: []}
+  - {lang: en, split: dev, q: "What are the museum opening hours?", expect: []}
+  - {lang: en, split: test, q: "How old is this statue?", expect: [ev_date]}
+  - {lang: en, split: test, q: "Where did archaeologists find it?", expect: [ev_findspot]}
+  - {lang: en, split: test, q: "What does the story about the cat say?", expect: [ev_cat_spell]}
+  - {lang: en, split: test, q: "Did he look after birds?", expect: [ev_falcons]}
+  - {lang: en, split: test, q: "Why were the texts written on it?", expect: [ev_purpose]}
+  - {lang: en, split: test, q: "Is there a piece in Chicago?", expect: [ev_chicago_base, ev_same_statue_question]}
+  - {lang: en, split: test, q: "Who ordered the plaster copy?", expect: [ev_cast]}
+  - {lang: en, split: test, q: "Is Athribis the same city as the one near Sohag?", expect: [ev_two_athribis]}
+  - {lang: en, split: test, q: "How tall was Djedhor?", expect: []}
+  - {lang: en, split: test, q: "Did Cleopatra visit the temple?", expect: []}
+  - {lang: en, split: test, q: "What did Djedhor die of?", expect: []}
+  - {lang: ar, split: dev, q: "مين هو جد حور؟", expect: [ev_identity]}
+  - {lang: ar, split: dev, q: "من أي حجر صُنع التمثال؟", expect: [ev_material]}
+  - {lang: ar, split: dev, q: "أين يوجد التمثال الأصلي الآن؟", expect: [ev_keeper_cairo]}
+  - {lang: ar, split: dev, q: "كيف كان المرضى يستخدمون الماء؟", expect: [ev_water]}
+  - {lang: ar, split: dev, q: "ما قصة القطة؟", expect: [ev_cat_spell]}
+  - {lang: ar, split: dev, q: "كم سعر التمثال؟", expect: []}
+  - {lang: ar, split: dev, q: "من بنى الهرم الأكبر؟", expect: []}
+  - {lang: ar, split: test, q: "في أي عصر صُنع التمثال؟", expect: [ev_date]}
+  - {lang: ar, split: test, q: "فين لقوا التمثال؟", expect: [ev_findspot]}
+  - {lang: ar, split: test, q: "ما فائدة الكتابات على التمثال؟", expect: [ev_purpose]}
+  - {lang: ar, split: test, q: "هل قاعدة شيكاغو من التمثال نفسه؟", expect: [ev_same_statue_question, ev_chicago_base]}
+  - {lang: ar, split: test, q: "ماذا فعل جد حور للصقور؟", expect: [ev_falcons]}
+  - {lang: ar, split: test, q: "من طلب عمل نسخة الجبس؟", expect: [ev_cast]}
+  - {lang: ar, split: test, q: "ما مواعيد زيارة المتحف؟", expect: []}
+  - {lang: ar, split: test, q: "هل زارت كليوباترا المعبد؟", expect: []}
+  - {lang: de, split: dev, q: "Wer war Djedhor?", expect: [ev_identity]}
+  - {lang: de, split: dev, q: "Aus welchem Stein besteht die Statue?", expect: [ev_material]}
+  - {lang: de, split: dev, q: "Wo steht das Original heute?", expect: [ev_keeper_cairo]}
+  - {lang: de, split: dev, q: "Was erzählt der Spruch über die Katze?", expect: [ev_cat_spell]}
+  - {lang: de, split: dev, q: "Wie viel hat die Statue gekostet?", expect: []}
+  - {lang: de, split: dev, q: "Wer baute die Cheopspyramide?", expect: []}
+  - {lang: de, split: test, q: "Wie alt ist die Statue?", expect: [ev_date]}
+  - {lang: de, split: test, q: "Wo wurde sie entdeckt?", expect: [ev_findspot]}
+  - {lang: de, split: test, q: "Wozu dienten die Texte?", expect: [ev_purpose]}
+  - {lang: de, split: test, q: "Was hat man mit dem Wasser gemacht?", expect: [ev_water]}
+  - {lang: de, split: test, q: "Wer ließ den Gipsabguss herstellen?", expect: [ev_cast]}
+  - {lang: de, split: test, q: "Ist das 3D-Modell das echte Original?", expect: [ev_model_is_cast]}
+  - {lang: de, split: test, q: "Wann öffnet das Museum?", expect: []}
+  - {lang: de, split: test, q: "Hatte Djedhor einen Hund?", expect: []}

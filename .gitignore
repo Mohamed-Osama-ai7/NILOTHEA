@@ -1,0 +1,32 @@
+# Programs and build files
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+
+# Settings and keys
+.env
+.env.*
+!.env.example
+.claude/
+
+# Too large. `python -m nilothea.fetch_model` brings it back
+/models/
+
+# The owner's download of the scan (30 MB). web/model/README.md says how to prepare it again
+/*.glb
+
+# Proposals marked confidential
+/NILOTHEA_*Proposal*.pdf
+/NILOTHEA_MASTER_*.pdf
+
+# Saved pages of other people's sites: for our records, not ours to publish
+/RESEARCH/evidence/
+
+# Copies of this same project
+/AUDIT/snapshots/

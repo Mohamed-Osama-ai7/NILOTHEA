@@ -1,0 +1,7 @@
+[
+  { "claim": "clm_je_use", "at": [0, -0.24, 0.42] },
+  { "claim": "clm_je_description", "at": [0, 0.55, -0.12] },
+  { "claim": "clm_je_purpose", "at": [-0.2, 0.1, -0.2] },
+  { "claim": "clm_je_stela", "at": [0, 0.2, 0.02] },
+  { "claim": "clm_je_socle_part", "at": [0.15, -0.45, 0.58] }
+]

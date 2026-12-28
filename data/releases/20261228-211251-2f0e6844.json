@@ -1,0 +1,61 @@
+{
+  "id": "20261228-211251-2f0e6844",
+  "created": "2026-12-28T21:12:51+00:00",
+  "state": "CANDIDATE",
+  "approved_by": null,
+  "data_version": "2026-12-25.2",
+  "checksums": {
+    "code": "610a1a75cab9e17d3e7d12eeefefbdea504f8e4f5d2d0bef12aeb0a7df186380",
+    "dependencies": "a8365bcab53f7373b08ccda5a654efa069a89757d0661e7efa517cf51152c51c",
+    "data": "2e38f87651c649a89abdcd4adce4f652efcdc844085c38185bbc73b2492f1ebd",
+    "rules": "8e05f3b17b3a"
+  },
+  "models": [],
+  "prompts": [],
+  "withheld_claims": [],
+  "evaluation": {
+    "questions_version": "142899003631",
+    "independent": false,
+    "all": {
+      "right": 147,
+      "refused_rightly": 78,
+      "missed": 10
+    },
+    "set known_49": {
+      "right": 35,
+      "refused_rightly": 14
+    },
+    "language en": {
+      "right": 63,
+      "refused_rightly": 43,
+      "missed": 9
+    },
+    "language ar": {
+      "right": 44,
+      "refused_rightly": 18
+    },
+    "language de": {
+      "right": 40,
+      "refused_rightly": 17,
+      "missed": 1
+    },
+    "set audit_26": {
+      "refused_rightly": 11,
+      "right": 15
+    },
+    "set new_1": {
+      "right": 44,
+      "refused_rightly": 14
+    },
+    "set new_2": {
+      "refused_rightly": 20,
+      "right": 19,
+      "missed": 3
+    },
+    "set new_3": {
+      "right": 34,
+      "refused_rightly": 19,
+      "missed": 7
+    }
+  }
+}

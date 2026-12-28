@@ -1,0 +1,62 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: models/e5
+          key: e5-${{ hashFiles('src/nilothea/retrieval/embedding.py') }}
+
+      - name: Engine
+        run: |
+          uv sync --locked
+          uvx ruff@0.17.8 check src tests
+          uv export --locked --no-emit-project --quiet --output-file requirements.txt
+          uvx pip-audit@2.10.1 --requirement requirements.txt --require-hashes --disable-pip
+          uv run python -m nilothea.fetch_model
+          uv run pytest -q
+          uv run python -m nilothea.evaluation | tail -n 30
+
+      - name: Page
+        working-directory: web
+        run: |
+          npm ci --ignore-scripts
+          npm audit --audit-level=high
+          npm run build
+          npm run check
+
+      - name: Page and engine together
+        run: |
+          uv run uvicorn nilothea.api.main:app --port 8010 --no-access-log &
+          (cd web && npm start) &
+          for address in 8010/health 3000/icon.svg; do
+            curl --silent --fail --output /dev/null --retry 60 --retry-delay 1 --retry-all-errors "http://127.0.0.1:$address"
+          done
+          cd web && npm test

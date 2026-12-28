@@ -1,0 +1,28 @@
+{
+  "record": "ent_model_w302",
+  "prepared_on": "2026-12-28",
+  "original": {
+    "file": "djedher_the_saviour_w302_combined.glb",
+    "sha256": "e0fed16813d5021144fd4b309b7db1eb87c2d6ffb9ef442eb4a35520e0b7825f",
+    "bytes": 30394480,
+    "faces": 736916,
+    "says": {
+      "author": "The Egypt Centre (https://sketchfab.com/TheEgyptCentre)",
+      "license": "CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "source": "https://sketchfab.com/3d-models/djedher-the-saviour-w302-combined-6d103e81f2d34611a7416d5e23c3d4ca",
+      "title": "Djedher the Saviour (W302 combined)"
+    }
+  },
+  "prepared": {
+    "sha256": "6ee9842ac6371d56502ce2f3953856ebc93057a35e8b30126f84c27e9d4d47f4",
+    "bytes": 5623780,
+    "faces": 736916,
+    "texture": 4096
+  },
+  "light": {
+    "sha256": "4d537add98f17a70bbc8019c302ceed8ac89105c6fb9df26df8af136218e3d10",
+    "bytes": 1450208,
+    "faces": 220000,
+    "texture": 2048
+  }
+}
