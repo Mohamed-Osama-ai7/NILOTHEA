@@ -1,0 +1,105 @@
+# Our sentences for objects brought in from museums: one per property and language.
+# {value} is the museum's own wording, quoted and not translated. {museum} is the museum's name.
+# Drafts by Claude, 29 December 2026. Not reviewed by a speaker.
+
+quote: {ar: "«{}»", en: "“{}”", de: "„{}“", fr: "« {} »", it: "«{}»", es: "«{}»"}
+
+museums:
+  met:
+    record: ent_museum_met
+    credit: "The Metropolitan Museum of Art, New York, open data (CC0)"
+    labels: {ar: "متحف المتروبوليتان، نيويورك", en: "The Metropolitan Museum of Art, New York", de: "The Metropolitan Museum of Art, New York", fr: "The Metropolitan Museum of Art, New York", it: "The Metropolitan Museum of Art, New York", es: "The Metropolitan Museum of Art, Nueva York"}
+  cleveland:
+    record: ent_museum_cleveland
+    credit: "The Cleveland Museum of Art, open data (CC0)"
+    labels: {ar: "متحف كليفلاند للفنون", en: "The Cleveland Museum of Art", de: "The Cleveland Museum of Art", fr: "The Cleveland Museum of Art", it: "The Cleveland Museum of Art", es: "The Cleveland Museum of Art"}
+
+claims:
+  description:
+    ar: "يسميه {museum}: {value}."
+    en: "{museum} calls it {value}."
+    de: "{museum} nennt es {value}."
+    fr: "{museum} le nomme {value}."
+    it: "{museum} lo chiama {value}."
+    es: "{museum} lo llama {value}."
+  date_made:
+    ar: "تاريخ الصنع كما يسجله {museum}: {value}."
+    en: "Date recorded by {museum}: {value}."
+    de: "Datierung laut {museum}: {value}."
+    fr: "Date indiquée par {museum} : {value}."
+    it: "Data indicata da {museum}: {value}."
+    es: "Fecha según {museum}: {value}."
+  ruler:
+    ar: "العهد كما يسجله {museum}: {value}."
+    en: "Reign recorded by {museum}: {value}."
+    de: "Regierungszeit laut {museum}: {value}."
+    fr: "Règne indiqué par {museum} : {value}."
+    it: "Regno indicato da {museum}: {value}."
+    es: "Reinado según {museum}: {value}."
+  material:
+    ar: "المادة كما يسجلها {museum}: {value}."
+    en: "Material recorded by {museum}: {value}."
+    de: "Material laut {museum}: {value}."
+    fr: "Matériau indiqué par {museum} : {value}."
+    it: "Materiale indicato da {museum}: {value}."
+    es: "Material según {museum}: {value}."
+  dimensions:
+    ar: "المقاسات كما يسجلها {museum}: {value}."
+    en: "Size recorded by {museum}: {value}."
+    de: "Maße laut {museum}: {value}."
+    fr: "Dimensions indiquées par {museum} : {value}."
+    it: "Misure indicate da {museum}: {value}."
+    es: "Medidas según {museum}: {value}."
+  shows:
+    ar: "ما يظهر عليه بحسب تصنيف {museum}: {value}."
+    en: "Shown on it, according to the tags of {museum}: {value}."
+    de: "Darauf zu sehen, laut den Schlagwörtern von {museum}: {value}."
+    fr: "Ce qu'on y voit, selon les mots-clés de {museum} : {value}."
+    it: "Che cosa vi si vede, secondo le parole chiave di {museum}: {value}."
+    es: "Lo que muestra, según las etiquetas de {museum}: {value}."
+  origin:
+    ar: "الأصل كما يسجله {museum}: {value}."
+    en: "Origin recorded by {museum}: {value}."
+    de: "Herkunft laut {museum}: {value}."
+    fr: "Origine indiquée par {museum} : {value}."
+    it: "Origine indicata da {museum}: {value}."
+    es: "Origen según {museum}: {value}."
+  found_at:
+    ar: "مكان العثور كما يسجله {museum}: {value}."
+    en: "Find spot recorded by {museum}: {value}."
+    de: "Fundort laut {museum}: {value}."
+    fr: "Lieu de découverte indiqué par {museum} : {value}."
+    it: "Luogo di ritrovamento indicato da {museum}: {value}."
+    es: "Lugar del hallazgo según {museum}: {value}."
+  history:
+    ar: "أصحابه السابقون كما يسجلهم {museum}: {value}."
+    en: "Earlier owners recorded by {museum}: {value}."
+    de: "Frühere Besitzer laut {museum}: {value}."
+    fr: "Anciens propriétaires indiqués par {museum} : {value}."
+    it: "Proprietari precedenti indicati da {museum}: {value}."
+    es: "Propietarios anteriores según {museum}: {value}."
+  acquired:
+    ar: "كيف وصل إلى المتحف كما يسجله {museum}: {value}."
+    en: "How it came to the museum, recorded by {museum}: {value}."
+    de: "Wie es ins Museum kam, laut {museum}: {value}."
+    fr: "Son entrée au musée, selon {museum} : {value}."
+    it: "Come è arrivato al museo, secondo {museum}: {value}."
+    es: "Cómo llegó al museo, según {museum}: {value}."
+  keeper:
+    ar: "محفوظ في {museum}، برقم \u2068{number}\u2069."
+    en: "It is kept by {museum}, number {number}."
+    de: "Aufbewahrt von {museum}, Nummer {number}."
+    fr: "Conservé par {museum}, numéro {number}."
+    it: "Conservato da {museum}, numero {number}."
+    es: "Se conserva en {museum}, número {number}."
+
+# Ready questions for any object. Offered only when the object has a claim that answers them.
+questions:
+  description: {ar: "ما هذه القطعة؟", en: "What is this object?", de: "Was ist dieses Objekt?", fr: "Quel est cet objet ?", it: "Che cos'è questo oggetto?", es: "¿Qué es este objeto?"}
+  date_made: {ar: "متى صُنعت هذه القطعة؟", en: "When was this object made?", de: "Wann wurde dieses Objekt gemacht?", fr: "Quand cet objet a-t-il été fait ?", it: "Quando è stato fatto questo oggetto?", es: "¿Cuándo se hizo este objeto?"}
+  material: {ar: "مم صُنعت هذه القطعة؟", en: "What is this object made of?", de: "Woraus besteht dieses Objekt?", fr: "En quoi est fait cet objet ?", it: "Di che cosa è fatto questo oggetto?", es: "¿De qué está hecho este objeto?"}
+  dimensions: {ar: "ما مقاسات هذه القطعة؟", en: "How big is this object?", de: "Wie groß ist dieses Objekt?", fr: "Quelle est la taille de cet objet ?", it: "Quanto è grande questo oggetto?", es: "¿Qué tamaño tiene este objeto?"}
+  origin: {ar: "من أين جاءت هذه القطعة؟", en: "Where does this object come from?", de: "Woher stammt dieses Objekt?", fr: "D'où vient cet objet ?", it: "Da dove viene questo oggetto?", es: "¿De dónde viene este objeto?"}
+  shows: {ar: "ماذا يظهر على هذه القطعة؟", en: "What does this object show?", de: "Was zeigt dieses Objekt?", fr: "Que montre cet objet ?", it: "Che cosa mostra questo oggetto?", es: "¿Qué muestra este objeto?"}
+  acquired: {ar: "كيف وصلت هذه القطعة إلى المتحف؟", en: "How did the museum get this object?", de: "Wie kam dieses Objekt ins Museum?", fr: "Comment cet objet est-il entré au musée ?", it: "Come è arrivato al museo questo oggetto?", es: "¿Cómo llegó este objeto al museo?"}
+  keeper: {ar: "أين توجد هذه القطعة الآن؟", en: "Where is this object now?", de: "Wo ist dieses Objekt heute?", fr: "Où se trouve cet objet aujourd'hui ?", it: "Dove si trova oggi questo oggetto?", es: "¿Dónde está este objeto ahora?"}

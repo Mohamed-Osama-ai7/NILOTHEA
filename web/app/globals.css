@@ -288,3 +288,16 @@ footer a { display: inline-block; padding-block: 0.5rem; }
   .live .still { visibility: visible; }
   :root { background: #fff; }
 }
+
+/* The objects in time: one line of water. A copy or a file never gets the solid mark of an original. */
+.time { list-style: none; margin: 0; padding: 0; max-width: 46rem; border-inline-start: 5px solid var(--water-light); margin-inline-start: 0.6rem; }
+.time > li { padding-inline-start: 1.7rem; padding-block-end: 2.4rem; }
+.time > li:last-child { padding-block-end: 0; }
+.time article { position: relative; display: grid; gap: 0.35rem; }
+.time article::before { content: ""; position: absolute; inset-inline-start: calc(-1.7rem - 13px); top: 0.55rem; width: 21px; height: 21px; border-radius: 50%; background: var(--stone); border: 4px solid var(--stone); }
+.time .cast article::before { background: var(--ground); border-color: var(--ochre); }
+.time .digital article::before { background: var(--ground); border: 4px dashed var(--ochre); }
+.time .years { font-family: var(--display); font-size: 1.5rem; font-weight: 700; line-height: 1.3; color: var(--water); }
+.time h2 { font-size: 1.3rem; }
+.time .later { color: var(--quiet); padding-block: 0.6rem 2.8rem; }
+.unknown { list-style: disc; padding-inline-start: 1.3rem; margin-block-start: 0.5rem; }

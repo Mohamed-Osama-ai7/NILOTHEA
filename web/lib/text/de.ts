@@ -4,10 +4,10 @@ const de: Text = {
   tagline: "Kulturerbe mit Belegen",
   skip: "Zum Inhalt springen",
   language: "Sprache",
-  draft: "Entwurf. Diese Texte wurden noch nicht ägyptologisch oder sprachlich geprüft.",
+  draft: "Entwurf. Diese Texte wurden noch nicht fachlich oder sprachlich geprüft.",
   numbers: "Nummern",
   nature: {
-    original: "Antikes Original",
+    original: "Das Original",
     cast: "Moderner Gipsabguss",
     digital: "Digitales Modell"
   },
@@ -46,7 +46,7 @@ const de: Text = {
   groups: {
     when: "Wann sie entstand",
     where: "Wie sie gefunden wurde",
-    stone: "Der Stein",
+    stone: "Das Material",
     size: "Ihre Maße",
     now: "Wo sie heute ist",
     who: "Wer das war",
@@ -114,6 +114,12 @@ const de: Text = {
   journey: "Die Reise",
   evidenceNav: "Die Belege",
   didYouMean: "Meinten Sie eine dieser Fragen?",
+  objectsNav: "Alle Objekte",
+  time: { title: "Die Objekte in der Zeit", note: "Jede Datierung kommt aus ihrer Quelle. Wo Quellen abweichen, zeigen wir alle.", noDate: "Keine Datierung in den gelesenen Quellen", later: "etwa {n} Jahre später", bc: "{y} v. Chr." },
+  missing: {
+    title: "Was wir noch nicht wissen", intro: "Die gelesenen Quellen nennen nicht:",
+    basics: { description: "eine Beschreibung", date_made: "wann es entstand", material: "woraus es besteht", dimensions: "seine Maße", found_at: "wo es gefunden wurde", acquired: "wie es ins Museum kam" } as Record<string, string>,
+  },
   j: {
     title: "Sie gossen Wasser über diesen Stein und tranken es",
     lead: "Scrollen Sie, und das Wasser fließt. Es führt Sie zu dem Mann, seinen Sprüchen und seiner Stadt.",

@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.responses import JSONResponse
 from pydantic import Field
 
 from nilothea.answers.ask import AskWorkflow, Outcome
@@ -18,9 +19,12 @@ from nilothea.evidence.claims import (
     LinkKind,
     Record,
     Status,
+    years,
 )
+from nilothea.evidence.gaps import Missing, gaps
 from nilothea.evidence.models import LANGUAGES, EntityType, Language, Strict
 from nilothea.ingestion.collection import Collection, disagreements, load_collection
+from nilothea.linked_art import CONTEXT, linked_art
 from nilothea.registry.models import Decision, Use
 from nilothea.retrieval.embedding import NAME, embedder
 from nilothea.retrieval.text import normalize
@@ -92,6 +96,17 @@ class RecordView(Strict):
     claims: list[ClaimView]
     disagreements: list[dict]
     parts: list[RecordRef]
+
+
+class Dated(Strict):
+    first: int  # 360 BC is -360
+    last: int
+    claim: ClaimView
+
+
+class InTime(Strict):
+    record: RecordRef
+    dates: list[Dated]  # every date a source gives; more than one when they differ
 
 
 class LinksView(Strict):
@@ -178,6 +193,20 @@ def health(data: Data) -> dict:
     }
 
 
+@app.get("/v1/objects")
+def objects(data: Data, lang: Lang = "en") -> list[InTime]:
+    """Every whole object and model, oldest first. A new object appears here with no change to the program."""
+    listed = []
+    for r in data.records.values():
+        if not r.nature or any(c.status is Status.SUPPORTED for c in data.find(r.id, "component_of")):
+            continue
+        dates = [(years(c.norm), c) for c in data.find(r.id, "date_made") if c.status is Status.SUPPORTED]
+        listed.append(InTime(record=ref(r.id, lang, data), dates=[
+            Dated(first=span[0], last=span[1], claim=view(c, lang, data)) for span, c in dates if span
+        ]))
+    return sorted(listed, key=lambda i: min((d.first for d in i.dates), default=9999))
+
+
 @app.get("/v1/objects/search")
 def search(data: Data, q: Annotated[str, Query(min_length=1, max_length=100)], lang: Lang = "en") -> list[RecordRef]:
     """An exact number first, then names. Names never decide that two records are one thing."""
@@ -204,6 +233,21 @@ def record(known: Known, data: Data, lang: Lang = "en") -> RecordView:
 def questions(known: Known, flow: Workflow, lang: Lang = "en") -> list[str]:
     """Ready-made questions about this record. Each one has an answer in the sources."""
     return flow.questions(known.id, lang)
+
+
+@app.get("/v1/objects/{record_id}/gaps")
+def missing(known: Known, data: Data) -> list[Missing]:
+    """What this record still lacks, one line per reason. There is no score."""
+    return gaps(known.id, data)
+
+
+@app.get("/v1/objects/{record_id}/linked-art")
+def as_linked_art(request: Request, known: Known, data: Data, lang: Lang = "en") -> JSONResponse:
+    """The object in Linked Art 1.0, for other museums' programs."""
+    if known.type is not EntityType.OBJECT:
+        raise HTTPException(404, "Only objects can be exported.")
+    address = str(request.url_for("as_linked_art", record_id=known.id))
+    return JSONResponse(linked_art(known.id, address, data, lang), media_type=f'application/ld+json;profile="{CONTEXT}"')
 
 
 @app.get("/v1/objects/{record_id}/story")

@@ -3,6 +3,7 @@
 Different values are different claims. Disagreement is worked out, never typed in, and nothing is averaged.
 """
 
+import re
 from datetime import date
 from enum import StrEnum
 from typing import Literal
@@ -70,7 +71,8 @@ PROPERTIES: dict[str, Property] = {
     "made_by": _p(OBJ, MODEL, link=LinkKind.ASSOCIATION, nearby=("commissioned_by", "date_made"),
                       cidoc="P14_carried_out_by"),
     "commissioned_by": _p(OBJ, MODEL, link=LinkKind.ASSOCIATION, nearby=("made_by",), cidoc="P17_was_motivated_by"),
-    "found_at": _p(OBJ, compare=True, link=LinkKind.ASSOCIATION, nearby=("acquired",), cidoc="O19_encountered_object"),
+    "found_at": _p(OBJ, compare=True, link=LinkKind.ASSOCIATION, nearby=("origin", "acquired"), cidoc="O19_encountered_object"),
+    "origin": _p(OBJ, nearby=("found_at",)),  # where it was made or stood first; not where it was dug up
     "found_on": _p(OBJ, compare=True, nearby=("found_at", "acquired")),
     "found_by": _p(OBJ, nearby=("found_on", "found_at", "found_how")),
     "found_how": _p(OBJ, nearby=("found_at", "acquired")),
@@ -184,3 +186,9 @@ class Claim(Strict):
         if (self.review == "REVIEWED") != bool(self.reviewed_by):
             refuse("a reviewed claim names its reviewer, a draft does not")
         return self
+
+
+def years(norm: str | None) -> tuple[int, int] | None:
+    """First and last year of a date, 360 BC as -360. None when the date is not written in years."""
+    found = re.fullmatch(r"(-?\d{1,4})(?:/(-?\d{1,4}))?", norm or "")
+    return (int(found[1]), int(found[2] or found[1])) if found else None

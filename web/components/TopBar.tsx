@@ -3,7 +3,7 @@ import { LANG_NAMES, LANGS, MAIN_OBJECT, type Lang } from "@/lib/lang";
 import { TEXT } from "@/lib/text";
 
 /** One language at a time: the menu names the others, each in its own words. It opens without scripts. */
-export function TopBar({ lang, path, here }: { lang: Lang; path: string; here?: "journey" | "evidence" }) {
+export function TopBar({ lang, path, here }: { lang: Lang; path: string; here?: "journey" | "evidence" | "objects" }) {
   const t = TEXT[lang];
   return (
     <header className="bar">
@@ -11,6 +11,7 @@ export function TopBar({ lang, path, here }: { lang: Lang; path: string; here?: 
       <nav aria-label="NILOTHEA">
         <Link href={`/${lang}`} aria-current={here === "journey" ? "page" : undefined}>{t.journey}</Link>
         <Link href={`/${lang}/objects/${MAIN_OBJECT}`} aria-current={here === "evidence" ? "page" : undefined}>{t.evidenceNav}</Link>
+        <Link href={`/${lang}/objects`} aria-current={here === "objects" ? "page" : undefined}>{t.objectsNav}</Link>
       </nav>
       <details className="languages" name="menu">
         <summary>

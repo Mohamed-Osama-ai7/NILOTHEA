@@ -1,0 +1,24 @@
+# Names drafted by Claude, 29 December 2026. A named person has not confirmed them yet.
+museum: cleveland
+record: "106337"
+nature: original
+nature_reason: "Cleveland lists it as a work of the late 1400s and does not call it a copy."
+rights_checked_on: 2026-12-29
+labels:
+  ar: "حوض ماء مقدس، كليفلاند 1924.421"
+  en: "Holy water font, Cleveland 1924.421"
+  de: "Weihwasserbecken, Cleveland 1924.421"
+  fr: "Bénitier, Cleveland 1924.421"
+  it: "Acquasantiera, Cleveland 1924.421"
+  es: "Pila de agua bendita, Cleveland 1924.421"
+names:
+  ar: ["حوض الماء المقدس", "حوض ماء مقدس"]
+  en: ["the holy water font", "holy water font"]
+  de: ["Weihwasserbecken"]
+  fr: ["bénitier"]
+  it: ["acquasantiera"]
+  es: ["pila de agua bendita"]
+called:
+  ar: ["حوض", "الحوض"]
+  en: ["the font", "font"]
+  de: ["das Becken", "Becken"]

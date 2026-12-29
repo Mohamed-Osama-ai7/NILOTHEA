@@ -55,7 +55,7 @@ test("only our own scripts may run, and nothing is loaded from elsewhere", async
 
 test("differing sources are shown together", async () => {
   const html = await (await get(`en/${STATUE}`)).text();
-  const box = html.match(/<h3>The stone<\/h3>[\s\S]*?<\/section>/)[0];
+  const box = html.match(/<h3>The material<\/h3>[\s\S]*?<\/section>/)[0];
   for (const stone of ["black granite", "granodiorite", "black basalt"]) assert.ok(box.includes(stone), stone);
   assert.ok(box.includes('class="differ"'));
 });
@@ -63,7 +63,7 @@ test("differing sources are shown together", async () => {
 test("the cast is never presented as the original", async () => {
   const html = await (await get("en/objects/ent_cast_1933")).text();
   assert.ok(plain(html).includes("Modern plaster cast"));
-  assert.equal(html.includes("nature original\">Ancient original</p></div>"), false);
+  assert.equal(html.includes("nature original\">The original</p></div>"), false);
 });
 
 test("a question works without scripts, in three languages", async () => {
@@ -116,4 +116,35 @@ test("a question we could not read gets our own questions to choose from", async
   const reply = await askWithoutScripts("fr", { question: "Combien de gosses avait Djedhor ?" }, "");
   assert.match(reply, /Vouliez-vous dire/);
   assert.match(await askWithoutScripts("it", { question: "Quanto costa parcheggiare?" }), /./);
+});
+
+const BROUGHT_IN = { ent_met_546037: "50.85", ent_cleveland_106337: "1924.421" };
+
+test("an object brought in from a museum has the same page as any other, in every language", async () => {
+  for (const [id, number] of Object.entries(BROUGHT_IN)) {
+    for (const lang of ["ar", "en", "de", "fr", "it", "es"]) {
+      const response = await get(`${lang}/objects/${id}`);
+      assert.equal(response.status, 200);
+      const text = plain(await response.text());
+      assert.ok(text.includes(number));
+      assert.equal(/Djedhor|Djed-Hor|جد حور/.test(text), false, `${lang} ${id} speaks of another object`);
+    }
+  }
+});
+
+test("a page names what the sources do not tell", async () => {
+  const text = plain(await (await get("en/objects/ent_met_546037")).text());
+  assert.match(text, /What we do not know yet The sources we have read do not give: where it was found/);
+});
+
+test("an object brought in answers without scripts", async () => {
+  const answer = await askWithoutScripts("fr", { suggested: "En quoi est fait cet objet ?" }, "objects/ent_cleveland_106337");
+  assert.ok(answer.includes("marble"), answer);
+});
+
+test("the time line shows every whole object, oldest first, each with its source", async () => {
+  const text = plain(await (await get("en/objects")).text());
+  const order = ["360\u2013343 BC", "323\u2013317 BC", "1475\u20131499", "1933", "No date in the sources we read"].map((s) => text.indexOf(s));
+  assert.ok(order.every((at, n) => at > 0 && (n === 0 || at > order[n - 1])), String(order));
+  for (const lang of ["ar", "de", "fr", "it", "es"]) assert.equal((await get(`${lang}/objects`)).status, 200);
 });

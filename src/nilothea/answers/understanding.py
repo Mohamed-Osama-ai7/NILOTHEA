@@ -6,9 +6,11 @@ answer, because guessing around it is how a true but irrelevant statement gets p
 
 import hashlib
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from types import MappingProxyType
 
 import yaml
 
@@ -141,16 +143,23 @@ class _Words:
         return all(g in self.groups for g in all_of)
 
 
-def _read_words(question: str, lang: Language) -> _Words:
+def _read_words(question: str, lang: Language, names: Mapping[str, str]) -> _Words:
     text = re.sub(r"(\w)['’]s\b", r"\1", normalize(question))
+    ours = sorted(names, key=len, reverse=True)  # the longest name wins
+    for n, name in enumerate(ours):
+        if not all(word in text for word in name.split()):  # keeps thousands of names cheap
+            continue
+        spaced = r"\W+".join(map(re.escape, name.split()))
+        text = re.sub(rf"(?<!\w)(?:[وبلف]?){spaced}(?!\w)", f" named{n} ", text)
+    numbered = _NUMBERS | {f"named{n}": names[name] for n, name in enumerate(ours)}
     for pattern, word in _PHRASES:
         text = pattern.sub(word, text)
     tokens = re.findall(r"\w+", text)
     groups: set[str] = set()
     numbers, unknown = [], []
     for i, token in enumerate(tokens):
-        if token in _NUMBERS:
-            numbers.append(_NUMBERS[token])
+        if token in numbered:
+            numbers.append(numbered[token])
             continue
         # Arabic "من" means "who" at the start of a question and "from" elsewhere.
         if lang == "ar" and token == "من" and (i > 0 or (len(tokens) > 1 and _is(tokens[1], "ar", "which", "where"))):
@@ -277,8 +286,14 @@ def _properties(w: _Words, kind: str) -> tuple[str, ...]:
     return ()
 
 
-def understand(question: str, lang: Language, page_record: str | None = None) -> Reading:
-    w = _read_words(question, lang)
+def understand(
+    question: str, lang: Language, page_record: str | None = None,
+    names: Mapping[str, str] = MappingProxyType({}), onboarded: Mapping[str, Mapping[str, str]] = MappingProxyType({}),
+) -> Reading:
+    """names and onboarded come from the data, so an object from any museum needs no rule of its own here."""
+    w = _read_words(question, lang, {**onboarded.get(page_record, {}), **names})
+    if meant := _onboarded(w, page_record, onboarded):
+        return meant
     has = w.has
     subjects: list[str] = list(dict.fromkeys(w.numbers))
     kind, named = "", bool(subjects)
@@ -359,6 +374,18 @@ def understand(question: str, lang: Language, page_record: str | None = None) ->
 
     outside = has("hours") or not subjects or (bool(w.unknown) and not named)
     return Reading(asked, tuple(subjects), named, other, unexplained, outside)
+
+
+def _onboarded(w: _Words, page_record: str | None, onboarded: Mapping) -> Reading | None:
+    """A question about an object that has no rules of its own: named in the question, or the page's object."""
+    subjects = tuple(dict.fromkeys(w.numbers))
+    here = page_record in onboarded and not subjects and not any(g.startswith("rec_") for g in w.groups)
+    if not here and not any(s in onboarded for s in subjects):
+        return None
+    asked = _properties(w, "object")
+    explained = _HARMLESS.union(*(_EXPLAINS.get(p, w.groups) for p in asked)) - {"base"}  # its parts are not recorded
+    ignored = tuple(f"({g})" for g in sorted(w.groups - explained) if asked)
+    return Reading(asked, (page_record,) if here else subjects, not here, None, w.unknown + ignored, w.has("hours"))
 
 
 def fits(prop: str, record_type: EntityType) -> bool:

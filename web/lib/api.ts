@@ -19,6 +19,8 @@ export type RecordPage = {
   record: { id: string; type: string; nature: Ref["nature"]; labels: Record<Lang, string>; identifiers: Record<string, string> };
   claims: Claim[]; disagreements: Disagreement[]; parts: Ref[];
 };
+export type InTime = { record: Ref; dates: { first: number; last: number; claim: Claim }[] };
+export type Missing = { gap: "no_claim" | "one_source" | "not_reviewed" | "disputed"; property: string; claim_ids: string[] };
 export type Links = { records: Ref[]; links: Claim[] };
 export type Model = {
   model: Ref; depicts: Ref; note: string; claims: Claim[]; may_display: boolean; attribution: string; licence: string;
@@ -58,6 +60,9 @@ async function orNull<T>(request: Promise<T>): Promise<T | null> {
 const object = (id: string) => `/v1/objects/${encodeURIComponent(id)}`;
 
 export const getRecord = (id: string, lang: Lang) => orNull(call<RecordPage>(`${object(id)}?lang=${lang}`));
+export const getObjects = (lang: Lang) => call<InTime[]>(`/v1/objects?lang=${lang}`);
+export const getQuestions = (id: string, lang: Lang) => orNull(call<string[]>(`${object(id)}/questions?lang=${lang}`));
+export const getGaps = (id: string) => orNull(call<Missing[]>(`${object(id)}/gaps`));
 export const getLinks = (id: string, lang: Lang) => orNull(call<Links>(`${object(id)}/relationships?lang=${lang}`));
 export const getStory = (id: string, lang: Lang) => call<{ text: string }[]>(`${object(id)}/story?lang=${lang}`);
 export const getModels = (id: string, lang: Lang) => orNull(call<Model[]>(`${object(id)}/models?lang=${lang}`));

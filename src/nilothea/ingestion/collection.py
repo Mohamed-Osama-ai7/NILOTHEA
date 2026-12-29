@@ -16,6 +16,7 @@ import yaml
 from nilothea.evidence.claims import PROPERTIES, Claim, LinkKind, Record, Status
 from nilothea.evidence.models import TRANSLATED
 from nilothea.ingestion.loader import IngestionError, _index
+from nilothea.onboarding.objects import Onboarded, load
 from nilothea.registry.models import Access, Classification, Source, SourceState, Use
 
 
@@ -34,6 +35,8 @@ class Collection:
     claims: dict[str, Claim]
     withheld: tuple[Withheld, ...]
     messages: dict[str, dict[str, str]] = field(default_factory=dict)  # language -> our own short sentences
+    names: dict[str, str] = field(default_factory=dict)  # name or number of an onboarded object -> its record
+    onboarded: dict[str, dict[str, str]] = field(default_factory=dict)  # objects from museum records -> words for them
 
     def find(self, subject: str, prop: str) -> list[Claim]:
         """Claims about one record. For material, size and so on, its parts are included."""
@@ -86,7 +89,25 @@ def load_collection(registry_file: Path, records_file: Path) -> Collection:
     files = sorted((records_file.parents[1] / "translations").glob("*.yaml"))
     raw += [f.read_bytes() for f in files]
     data = build_collection(registry, records, hashlib.sha256(b"\0".join(raw)).hexdigest())
-    return translated(data, records, {f.stem: yaml.safe_load(f.read_bytes()) for f in files})
+    data = translated(data, records, {f.stem: yaml.safe_load(f.read_bytes()) for f in files})
+    more, read = load(records_file.parents[1] / "onboarding")
+    return joined(data, more, hashlib.sha256(b"\0".join([*raw, *read])).hexdigest())
+
+
+def joined(data: Collection, more: Onboarded, checksum: str) -> Collection:
+    """Add onboarded objects. They pass the same checks as the pilot and may not replace anything in it."""
+    new = build_collection(more.registry, more.records)
+    numbers = lambda records: {(s, n) for r in records.values() for s, n in r.identifiers.items()}
+    twice = [*(data.sources.keys() & new.sources.keys()), *(data.records.keys() & new.records.keys()),
+             *(data.claims.keys() & new.claims.keys()), *(numbers(data.records) & numbers(new.records))]
+    if twice:
+        raise IngestionError([f"already in the collection: {t}" for t in twice])
+    return replace(
+        data, checksum=checksum, sources=data.sources | new.sources, records=data.records | new.records,
+        claims=data.claims | new.claims, withheld=data.withheld + new.withheld,
+        names={n: r for n, r in more.names.items() if r in new.records},
+        onboarded={r: words for r, words in more.called.items() if r in new.records},
+    )
 
 
 def wording(records: dict) -> str:

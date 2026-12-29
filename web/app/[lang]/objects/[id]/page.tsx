@@ -8,7 +8,7 @@ import { Entries, Statement } from "@/components/Statement";
 import { Story } from "@/components/Story";
 import { DIAGRAM_CLAIMS, StatueDiagram } from "@/components/StatueDiagram";
 import { TopBar } from "@/components/TopBar";
-import { getLinks, getModels, getRecord, type Claim, type Ref } from "@/lib/api";
+import { getGaps, getLinks, getModels, getQuestions, getRecord, type Claim, type Ref } from "@/lib/api";
 import { ask } from "@/lib/ask";
 import { grouped } from "@/lib/groups";
 import { MAIN_OBJECT, isLang } from "@/lib/lang";
@@ -28,7 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ObjectPage({ params }: Props) {
   const { lang, id } = await params;
   if (!isLang(lang)) notFound();
-  const [page, links, models] = await Promise.all([load(id, lang), getLinks(id, lang), getModels(id, lang)]);
+  const [page, links, models, gaps, questions] = await Promise.all([
+    load(id, lang), getLinks(id, lang), getModels(id, lang), getGaps(id), getQuestions(id, lang),
+  ]);
   if (!page) notFound();
 
   const t = TEXT[lang];
@@ -52,6 +54,8 @@ export default async function ObjectPage({ params }: Props) {
     else others.set(to.id, to);
   }
 
+  const unknown = (gaps ?? []).filter((g) => g.gap === "no_claim");
+
   return (
     <>
       <TopBar lang={lang} path={`/objects/${id}`} here="evidence" />
@@ -67,7 +71,7 @@ export default async function ObjectPage({ params }: Props) {
         {drawn ? <StatueDiagram claims={page.claims} t={t} /> : null}
         <Ask key={`${lang}-${id}`} action={ask.bind(null, lang, id)} t={{
           askTitle: t.askTitle, askLabel: t.askLabel, askHint: t.askHint, ask: t.ask, asking: t.asking,
-          tryThese: t.tryThese, suggestions: t.suggestions, youAsked: t.youAsked,
+          tryThese: t.tryThese, suggestions: id === MAIN_OBJECT ? t.suggestions : (questions ?? []).slice(0, 5), youAsked: t.youAsked,
         }} />
 
         <section className="facts" aria-labelledby="facts-title">
@@ -79,6 +83,14 @@ export default async function ObjectPage({ params }: Props) {
             </section>
           )) : <p>{t.noFacts}</p>}
         </section>
+
+        {unknown.length ? (
+          <section aria-labelledby="missing-title">
+            <h2 id="missing-title">{t.missing.title}</h2>
+            <p>{t.missing.intro}</p>
+            <ul className="unknown">{unknown.map((g) => <li key={g.property}>{t.missing.basics[g.property] ?? g.property}</li>)}</ul>
+          </section>
+        ) : null}
 
         <section aria-labelledby="related-title">
           <h2 id="related-title">{t.related}</h2>

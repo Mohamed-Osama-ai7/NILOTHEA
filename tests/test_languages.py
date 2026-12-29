@@ -60,9 +60,9 @@ def test_every_ready_made_question_means_the_same_in_every_language(lang):
 
 @pytest.mark.parametrize("lang", ALL)
 def test_offered_questions_are_answered(lang):
-    offered = [q for record in data.records for q in flow.questions(record, lang)]
+    offered = [(q, record) for record in data.records for q in flow.questions(record, lang)]
     assert len(offered) > 35
-    assert {flow.ask(q).outcome for q in offered} == {Outcome.ANSWERED}
+    assert {flow.ask(q, None, record).outcome for q, record in offered} == {Outcome.ANSWERED}  # asked on its own page
 
 
 def test_a_ready_made_question_follows_the_page_when_that_record_has_the_fact():

@@ -27,7 +27,7 @@ export function Ask({ action, t }: { action: (state: AskState, form: FormData) =
         <button type="submit" className="main" disabled={pending}>{t.ask}</button>
       </div>
       <p id="ask-hint" className="small">{t.askHint}</p>
-      <p className="small try">{t.tryThese}</p>
+      {t.suggestions.length ? <p className="small try">{t.tryThese}</p> : null}
       <div className="chips">
         {t.suggestions.map((s) => (
           <button key={s} type="submit" name="suggested" value={s} disabled={pending}>{s}</button>

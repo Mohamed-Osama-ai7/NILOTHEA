@@ -37,7 +37,9 @@ def claim(records, claim_id):
 
 def test_pilot_loads_whole_and_repeatably(data):
     assert data.checksum == load_collection(REGISTRY, RECORDS).checksum
-    assert data.withheld == () and len(data.records) == 16
+    assert data.withheld == ()
+    brought_in = {*data.onboarded, "ent_museum_met", "ent_museum_cleveland"}
+    assert len(data.records.keys() - brought_in) == 16 and len(data.onboarded) == 2
 
 
 def test_the_five_things_stay_separate_records(data):

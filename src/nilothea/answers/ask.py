@@ -19,6 +19,7 @@ from nilothea.answers.understanding import Reading, fits, understand
 from nilothea.evidence.claims import PROPERTIES, Claim, Status
 from nilothea.evidence.models import TRANSLATED, EntityType, Language, Strict
 from nilothea.ingestion.collection import Collection, disagreements
+from nilothea.onboarding.objects import ready_question, wording
 from nilothea.registry.models import Use
 from nilothea.retrieval.text import detect_language
 
@@ -156,11 +157,16 @@ class AskWorkflow:
         """One of our own questions means what we wrote it to mean. Everything else goes through the rules."""
         page, asked_in = state.get("page_record"), detect_language(state["question"])
         if ours := exact(state["question"]):
-            here = ours.about == MAIN and page and any(self._data.find(page, p) for p in ours.asks if p in PROPERTIES)
+            here = ours.about == MAIN and page and (
+                page in self._data.onboarded or any(self._data.find(page, p) for p in ours.asks if p in PROPERTIES)
+            )
             reading = ours.reading(page if here else ours.about)
             asked_in = next((lang for lang, words in ours.words.items() if words == state["question"]), asked_in)
+        elif page in self._data.onboarded and (ready := ready_question(state["question"])):
+            prop, asked_in = ready
+            reading = Reading((prop,), (page,), named=True)
         else:
-            reading = understand(state["question"], asked_in, page)
+            reading = understand(state["question"], asked_in, page, self._data.names, self._data.onboarded)
         return {"reading": reading, "answer_language": state.get("answer_language") or asked_in}
 
     def _suggest(self, state: State) -> State:
@@ -168,11 +174,17 @@ class AskWorkflow:
         if a.outcome is Outcome.NEEDS_CHOICE or a.statements or not self._meaning:
             return {}
         near = self._meaning.matches(state["question"], state.get("page_record"))
-        near = [m.intent for m in near if m.intent.asks != reading.properties or reading.unknown_words][:3]
-        if not near:
+        near = [m.intent for m in near if m.intent.asks != reading.properties or reading.unknown_words]
+        page = state.get("page_record")
+        if page in self._data.onboarded:  # our questions about the statue do not fit here; the ready ones do
+            known = dict.fromkeys(p for i in near for p in i.asks if p in self._ready(page))
+            words = tuple(wording()["questions"][p][a.language] for p in known)[:3]
+        else:
+            words = tuple(i.words[a.language] for i in near)[:3]
+        if not words:
             return {}
         return {"answer": a.model_copy(update={
-            "suggestions": tuple(i.words[a.language] for i in near), "message": self._say("not_understood", a.language),
+            "suggestions": words, "message": self._say("not_understood", a.language),
         })}
 
     def _say(self, what: str, lang: Language) -> str:
@@ -182,8 +194,14 @@ class AskWorkflow:
 
     def questions(self, record: str, lang: Language) -> list[str]:
         """Our own questions about this record that the sources can answer."""
+        if record in self._data.onboarded:
+            return [wording()["questions"][p][lang] for p in self._ready(record)]
         known = lambda i: any(c.status is not Status.UNKNOWN for c in self._claims(i.reading(i.about)))
         return [i.words[lang] for i in intents() if i.about == record and known(i)]
+
+    def _ready(self, record: str) -> list[str]:
+        """Properties of an onboarded object that have a ready question and a claim to answer it."""
+        return [p for p in wording()["questions"] if self._data.find(record, p)]
 
     def _type(self, record: str) -> EntityType | None:
         found = self._data.records.get(record)

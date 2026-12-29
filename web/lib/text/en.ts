@@ -2,10 +2,10 @@ const en = {
   tagline: "Heritage with its evidence",
   skip: "Skip to the content",
   language: "Language",
-  draft: "Draft. No Egyptologist or language reviewer has checked these texts yet.",
+  draft: "Draft. No specialist or language reviewer has checked these texts yet.",
   numbers: "Numbers",
   nature: {
-    original: "Ancient original",
+    original: "The original",
     cast: "Modern plaster cast",
     digital: "Digital model"
   },
@@ -44,7 +44,7 @@ const en = {
   groups: {
     when: "When it was made",
     where: "How it was found",
-    stone: "The stone",
+    stone: "The material",
     size: "Its size",
     now: "Where it is now",
     who: "Who it was",
@@ -112,6 +112,12 @@ const en = {
   journey: "The journey",
   evidenceNav: "The evidence",
   didYouMean: "Did you mean one of these?",
+  objectsNav: "All objects",
+  time: { title: "The objects in time", note: "Each date comes from its source. Where sources differ, we show them all.", noDate: "No date in the sources we read", later: "about {n} years later", bc: "{y} BC" },
+  missing: {
+    title: "What we do not know yet", intro: "The sources we have read do not give:",
+    basics: { description: "a description", date_made: "when it was made", material: "what it is made of", dimensions: "its size", found_at: "where it was found", acquired: "how it came to the museum" } as Record<string, string>,
+  },
   j: {
     title: "They poured water over this stone, then drank it",
     lead: "Scroll, and the water runs. It leads you to the man, his spells and his town.",

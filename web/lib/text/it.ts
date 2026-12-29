@@ -4,10 +4,10 @@ const it: Text = {
   tagline: "Il patrimonio con le sue prove",
   skip: "Vai al contenuto",
   language: "Lingua",
-  draft: "Bozza. Nessun egittologo né revisore linguistico ha ancora controllato questi testi.",
+  draft: "Bozza. Nessuno specialista né revisore linguistico ha ancora controllato questi testi.",
   numbers: "Numeri",
   nature: {
-    original: "Originale antico",
+    original: "L'originale",
     cast: "Calco moderno in gesso",
     digital: "Modello digitale"
   },
@@ -46,7 +46,7 @@ const it: Text = {
   groups: {
     when: "Quando fu fatta",
     where: "Come fu trovata",
-    stone: "La pietra",
+    stone: "Il materiale",
     size: "Le misure",
     now: "Dove si trova",
     who: "Chi era",
@@ -114,6 +114,12 @@ const it: Text = {
   journey: "Il viaggio",
   evidenceNav: "Le prove",
   didYouMean: "Intendevi una di queste?",
+  objectsNav: "Tutti gli oggetti",
+  time: { title: "Gli oggetti nel tempo", note: "Ogni data viene dalla sua fonte. Quando le fonti differiscono, le mostriamo tutte.", noDate: "Nessuna data nelle fonti lette", later: "circa {n} anni dopo", bc: "{y} a.C." },
+  missing: {
+    title: "Che cosa non sappiamo ancora", intro: "Le fonti che abbiamo letto non dicono:",
+    basics: { description: "una descrizione", date_made: "quando è stato fatto", material: "di che cosa è fatto", dimensions: "le sue misure", found_at: "dove è stato trovato", acquired: "come è arrivato al museo" } as Record<string, string>,
+  },
   j: {
     title: "Versavano acqua su questa pietra, poi la bevevano",
     lead: "Scorri, e l'acqua scende. Ti porta all'uomo, alle sue formule e alla sua città.",

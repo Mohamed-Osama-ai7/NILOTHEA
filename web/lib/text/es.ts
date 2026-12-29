@@ -4,10 +4,10 @@ const es: Text = {
   tagline: "El patrimonio con sus pruebas",
   skip: "Ir al contenido",
   language: "Idioma",
-  draft: "Borrador. Ningún egiptólogo ni revisor de idioma ha comprobado aún estos textos.",
+  draft: "Borrador. Ningún especialista ni revisor de idioma ha comprobado aún estos textos.",
   numbers: "Números",
   nature: {
-    original: "Original antiguo",
+    original: "El original",
     cast: "Vaciado moderno en yeso",
     digital: "Modelo digital"
   },
@@ -46,7 +46,7 @@ const es: Text = {
   groups: {
     when: "Cuándo se hizo",
     where: "Cómo se encontró",
-    stone: "La piedra",
+    stone: "El material",
     size: "Sus medidas",
     now: "Dónde está",
     who: "Quién era",
@@ -114,6 +114,12 @@ const es: Text = {
   journey: "El viaje",
   evidenceNav: "Las pruebas",
   didYouMean: "¿Querías decir una de estas?",
+  objectsNav: "Todos los objetos",
+  time: { title: "Los objetos en el tiempo", note: "Cada fecha viene de su fuente. Cuando las fuentes difieren, las mostramos todas.", noDate: "Sin fecha en las fuentes leídas", later: "unos {n} años después", bc: "{y} a. C." },
+  missing: {
+    title: "Lo que aún no sabemos", intro: "Las fuentes que hemos leído no indican:",
+    basics: { description: "una descripción", date_made: "cuándo se hizo", material: "de qué está hecho", dimensions: "sus medidas", found_at: "dónde se encontró", acquired: "cómo llegó al museo" } as Record<string, string>,
+  },
   j: {
     title: "Vertían agua sobre esta piedra y después la bebían",
     lead: "Desplázate y el agua corre. Te lleva al hombre, a sus conjuros y a su ciudad.",

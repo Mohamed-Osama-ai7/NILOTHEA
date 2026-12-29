@@ -4,10 +4,10 @@ const fr: Text = {
   tagline: "Le patrimoine avec ses preuves",
   skip: "Aller au contenu",
   language: "Langue",
-  draft: "Brouillon. Aucun égyptologue ni relecteur n'a encore vérifié ces textes.",
+  draft: "Brouillon. Aucun spécialiste ni relecteur n'a encore vérifié ces textes.",
   numbers: "Numéros",
   nature: {
-    original: "Original antique",
+    original: "L'original",
     cast: "Moulage moderne en plâtre",
     digital: "Modèle numérique"
   },
@@ -46,7 +46,7 @@ const fr: Text = {
   groups: {
     when: "Quand elle a été faite",
     where: "Comment elle a été trouvée",
-    stone: "La pierre",
+    stone: "La matière",
     size: "Ses dimensions",
     now: "Où elle se trouve",
     who: "Qui il était",
@@ -114,6 +114,12 @@ const fr: Text = {
   journey: "Le voyage",
   evidenceNav: "Les preuves",
   didYouMean: "Vouliez-vous dire l'une de celles-ci ?",
+  objectsNav: "Tous les objets",
+  time: { title: "Les objets dans le temps", note: "Chaque date vient de sa source. Quand les sources diffèrent, nous les montrons toutes.", noDate: "Aucune date dans les sources lues", later: "environ {n} ans plus tard", bc: "{y} av. J.-C." },
+  missing: {
+    title: "Ce que nous ne savons pas encore", intro: "Les sources que nous avons lues ne donnent pas :",
+    basics: { description: "une description", date_made: "sa date de fabrication", material: "sa matière", dimensions: "ses dimensions", found_at: "le lieu de sa découverte", acquired: "son entrée au musée" } as Record<string, string>,
+  },
   j: {
     title: "On versait de l'eau sur cette pierre, puis on la buvait",
     lead: "Faites défiler, et l'eau coule. Elle vous mène à l'homme, à ses formules et à sa ville.",
